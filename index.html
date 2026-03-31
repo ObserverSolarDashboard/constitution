@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Resilience Constitution — A Framework for Rebuilding</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8A84E;
+    --gold-light: #E8D48B;
+    --gold-dim: #8B7333;
+    --ember: #D4603A;
+    --forest: #4A7C59;
+    --forest-light: #6BAF7E;
+    --sky: #5B8FA8;
+    --earth: #8B6F4E;
+    --stone: #7A7268;
+  }
+
+  [data-theme="dark"] {
+    --bg-primary: #0F0E0C;
+    --bg-secondary: #1A1814;
+    --bg-tertiary: #242018;
+    --bg-card: #1E1B16;
+    --bg-card-hover: #2A2620;
+    --text-primary: #E8E0D0;
+    --text-secondary: #B8AFA0;
+    --text-muted: #7A7268;
+    --border: #332E26;
+    --border-accent: #4A4030;
+    --glow: rgba(200, 168, 78, 0.08);
+    --shadow-card: 0 4px 24px rgba(0,0,0,0.4);
+    --shadow-hover: 0 8px 40px rgba(0,0,0,0.5);
+    --overlay: rgba(15, 14, 12, 0.85);
+  }
+
+  [data-theme="light"] {
+    --bg-primary: #F5F0E8;
+    --bg-secondary: #EDE6DA;
+    --bg-tertiary: #E0D8C8;
+    --bg-card: #FDFAF4;
+    --bg-card-hover: #F8F2E8;
+    --text-primary: #1A1814;
+    --text-secondary: #4A4540;
+    --text-muted: #7A7268;
+    --border: #D4CAB8;
+    --border-accent: #C0B4A0;
+    --glow: rgba(200, 168, 78, 0.12);
+    --shadow-card: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-hover: 0 8px 40px rgba(0,0,0,0.12);
+    --overlay: rgba(245, 240, 232, 0.9);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'EB Garamond', Georgia, serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.75;
+    transition: background 0.4s ease, color 0.4s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8A84E' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Navigation ── */
+  .top-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--overlay);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s ease;
+  }
+  .top-bar-brand {
+    font-family: 'Cinzel', serif; font-weight: 700; font-size: 0.85rem;
+    letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold);
+  }
+  .top-bar-actions { display: flex; gap: 0.5rem; align-items: center; }
+  .btn-icon {
+    background: transparent; border: 1px solid var(--border); color: var(--text-secondary);
+    padding: 0.45rem 0.75rem; border-radius: 6px; cursor: pointer;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    transition: all 0.25s ease; display: flex; align-items: center; gap: 0.4rem;
+  }
+  .btn-icon:hover { border-color: var(--gold-dim); color: var(--gold); background: var(--glow); }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 6rem 2rem 4rem; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    width: 600px; height: 600px; transform: translate(-50%, -50%);
+    background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+    opacity: 0.04; pointer-events: none;
+  }
+  .hero-sigil { width: 80px; height: 80px; margin-bottom: 2rem; opacity: 0.6; }
+  .hero-sigil svg { width: 100%; height: 100%; }
+  .hero-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold-dim); margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Cinzel', serif; font-weight: 900;
+    font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.15;
+    color: var(--text-primary); max-width: 800px; margin-bottom: 1.5rem;
+  }
+  .hero h1 span {
+    color: var(--gold); display: block; font-size: 0.6em;
+    font-weight: 600; margin-top: 0.3em; letter-spacing: 0.08em;
+  }
+  .hero-subtitle {
+    font-size: 1.2rem; color: var(--text-secondary);
+    max-width: 600px; font-style: italic; margin-bottom: 3rem;
+  }
+  .hero-divider {
+    width: 120px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    margin-bottom: 2rem;
+  }
+  .hero-quote { font-size: 0.95rem; color: var(--text-muted); font-style: italic; max-width: 500px; }
+  .scroll-indicator {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    animation: pulse-down 2s ease infinite;
+  }
+  .scroll-indicator svg { width: 24px; height: 24px; stroke: var(--gold-dim); fill: none; stroke-width: 2; }
+  @keyframes pulse-down {
+    0%, 100% { opacity: 0.3; transform: translateX(-50%) translateY(0); }
+    50% { opacity: 0.8; transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ── TOC ── */
+  .toc-section { max-width: 900px; margin: 0 auto; padding: 4rem 2rem; }
+  .toc-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem; margin-top: 2rem;
+  }
+  .toc-item {
+    display: flex; align-items: baseline; gap: 1rem;
+    padding: 1rem 1.25rem; background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 8px;
+    text-decoration: none; color: var(--text-primary);
+    transition: all 0.25s ease; cursor: pointer;
+  }
+  .toc-item:hover {
+    background: var(--bg-card-hover); border-color: var(--gold-dim);
+    box-shadow: var(--shadow-card); transform: translateY(-1px);
+  }
+  .toc-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    color: var(--gold); letter-spacing: 0.05em; flex-shrink: 0;
+  }
+  .toc-label {
+    font-family: 'Cinzel', serif; font-size: 0.85rem;
+    font-weight: 600; letter-spacing: 0.04em;
+  }
+
+  /* ── Content ── */
+  .content {
+    max-width: 900px; margin: 0 auto; padding: 0 2rem 6rem;
+    position: relative; z-index: 1;
+  }
+
+  /* ── Section ── */
+  .article-section { margin-bottom: 5rem; scroll-margin-top: 5rem; }
+  .section-header {
+    margin-bottom: 2.5rem; padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border); position: relative;
+  }
+  .section-header::after {
+    content: ''; position: absolute; bottom: -1px; left: 0;
+    width: 60px; height: 2px; background: var(--gold);
+  }
+  .section-number {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold-dim); margin-bottom: 0.5rem; display: block;
+  }
+  .section-title {
+    font-family: 'Cinzel', serif; font-weight: 700;
+    font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.3;
+    color: var(--text-primary);
+  }
+  .section-intro {
+    font-size: 1.1rem; color: var(--text-secondary); font-style: italic;
+    margin-bottom: 2rem; padding-left: 1.5rem; border-left: 2px solid var(--gold-dim);
+  }
+
+  /* ── Typography ── */
+  h3 {
+    font-family: 'Cinzel', serif; font-weight: 600; font-size: 1.15rem;
+    color: var(--gold); margin: 2.5rem 0 1rem; letter-spacing: 0.03em;
+  }
+  h4 {
+    font-family: 'Cinzel', serif; font-weight: 600; font-size: 1rem;
+    color: var(--text-primary); margin: 1.5rem 0 0.75rem;
+  }
+  p { margin-bottom: 1.25rem; font-size: 1.05rem; color: var(--text-secondary); }
+  strong { color: var(--text-primary); font-weight: 600; }
+
+  /* ── Tier Cards ── */
+  .tier-grid { display: grid; gap: 1.5rem; margin: 2rem 0; }
+  .tier-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden; transition: all 0.3s ease;
+  }
+  .tier-card:hover { border-color: var(--border-accent); box-shadow: var(--shadow-card); }
+  .tier-header {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.25rem 1.5rem; cursor: pointer; user-select: none;
+    transition: background 0.2s ease;
+  }
+  .tier-header:hover { background: var(--bg-card-hover); }
+  .tier-badge {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.1em; padding: 0.3rem 0.7rem; border-radius: 4px;
+    font-weight: 500; flex-shrink: 0; text-transform: uppercase;
+  }
+  .tier-badge.band { background: rgba(74, 124, 89, 0.15); color: var(--forest-light); border: 1px solid rgba(74, 124, 89, 0.3); }
+  .tier-badge.village { background: rgba(200, 168, 78, 0.12); color: var(--gold-light); border: 1px solid rgba(200, 168, 78, 0.25); }
+  .tier-badge.township { background: rgba(212, 96, 58, 0.12); color: var(--ember); border: 1px solid rgba(212, 96, 58, 0.25); }
+  .tier-badge.district { background: rgba(91, 143, 168, 0.12); color: var(--sky); border: 1px solid rgba(91, 143, 168, 0.25); }
+  .tier-badge.region { background: rgba(139, 111, 78, 0.12); color: var(--earth); border: 1px solid rgba(139, 111, 78, 0.25); }
+  .tier-name { font-family: 'Cinzel', serif; font-weight: 600; font-size: 1rem; flex-grow: 1; }
+  .tier-pop {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    color: var(--text-muted); letter-spacing: 0.05em;
+  }
+  .tier-toggle { color: var(--text-muted); transition: transform 0.3s ease; flex-shrink: 0; }
+  .tier-card.open .tier-toggle { transform: rotate(180deg); }
+  .tier-body { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; }
+  .tier-card.open .tier-body { max-height: 8000px; }
+  .tier-content { padding: 0 1.5rem 1.5rem; border-top: 1px solid var(--border); }
+  .tier-content p { font-size: 0.95rem; }
+  .tier-content h4 { font-size: 0.9rem; margin-top: 1.25rem; }
+
+  /* ── Principle Cards ── */
+  .principle-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem; margin: 2rem 0;
+  }
+  .principle-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.5rem; transition: all 0.3s ease;
+    position: relative; overflow: hidden;
+  }
+  .principle-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    opacity: 0; transition: opacity 0.3s ease;
+  }
+  .principle-card:hover {
+    border-color: var(--border-accent); box-shadow: var(--shadow-card); transform: translateY(-2px);
+  }
+  .principle-card:hover::before { opacity: 1; }
+  .principle-num {
+    font-family: 'Cinzel', serif; font-weight: 900; font-size: 2rem;
+    color: var(--gold); opacity: 0.2; line-height: 1; margin-bottom: 0.5rem;
+  }
+  .principle-title {
+    font-family: 'Cinzel', serif; font-weight: 600; font-size: 0.95rem;
+    color: var(--text-primary); margin-bottom: 0.75rem;
+  }
+  .principle-text { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65; margin: 0; }
+
+  /* ── Amendment Block ── */
+  .amendment-block {
+    background: var(--bg-tertiary); border: 1px solid var(--border);
+    border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0;
+    padding: 1.5rem 1.75rem; margin: 1.5rem 0;
+  }
+  .amendment-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.5rem; display: block;
+  }
+  .amendment-block p { margin-bottom: 0.75rem; font-size: 0.95rem; }
+  .amendment-block p:last-child { margin-bottom: 0; }
+
+  /* ── Safeguard Block (NEW) ── */
+  .safeguard-block {
+    background: var(--bg-tertiary); border: 1px solid var(--border);
+    border-left: 3px solid var(--ember); border-radius: 0 8px 8px 0;
+    padding: 1.5rem 1.75rem; margin: 1.5rem 0;
+  }
+  .safeguard-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ember); margin-bottom: 0.5rem; display: block;
+  }
+  .safeguard-block p { margin-bottom: 0.75rem; font-size: 0.95rem; }
+  .safeguard-block p:last-child { margin-bottom: 0; }
+
+  /* ── Checklist ── */
+  .checklist { list-style: none; margin: 1.5rem 0; }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    padding: 0.6rem 0; font-size: 0.95rem; color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-mark {
+    flex-shrink: 0; width: 18px; height: 18px;
+    border: 1.5px solid var(--gold-dim); border-radius: 3px;
+    margin-top: 3px; display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ── Step Detail Expandable (NEW) ── */
+  .step-item {
+    border-bottom: 1px solid var(--border);
+    padding: 0.25rem 0;
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-header {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    padding: 0.6rem 0; font-size: 0.95rem; color: var(--text-secondary);
+    cursor: pointer; user-select: none; transition: color 0.2s ease;
+  }
+  .step-header:hover { color: var(--text-primary); }
+  .step-header .check-mark { flex-shrink: 0; }
+  .step-summary { flex-grow: 1; }
+  .step-expand-icon {
+    flex-shrink: 0; color: var(--gold-dim); font-size: 0.75rem;
+    margin-top: 3px; transition: transform 0.3s ease;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .step-item.open .step-expand-icon { transform: rotate(90deg); }
+  .step-detail {
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+    margin-left: 2.7rem;
+  }
+  .step-item.open .step-detail { max-height: 3000px; }
+  .step-detail-inner {
+    padding: 0.5rem 0 1.25rem;
+    border-left: 2px solid var(--border-accent);
+    padding-left: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+  .step-detail-inner p { font-size: 0.9rem; margin-bottom: 0.75rem; color: var(--text-secondary); }
+  .step-detail-inner p:last-child { margin-bottom: 0; }
+  .step-detail-inner strong { color: var(--text-primary); }
+  .step-sub {
+    list-style: none; margin: 0.5rem 0;
+  }
+  .step-sub li {
+    font-size: 0.88rem; color: var(--text-secondary);
+    padding: 0.3rem 0; padding-left: 1rem; position: relative;
+    border-bottom: none;
+  }
+  .step-sub li::before {
+    content: '→'; position: absolute; left: 0; color: var(--gold-dim); font-size: 0.8rem;
+  }
+
+  /* ── Knowledge Domain Cards (NEW) ── */
+  .knowledge-grid { display: grid; gap: 1rem; margin: 2rem 0; }
+  .knowledge-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden; transition: all 0.3s ease;
+  }
+  .knowledge-card:hover { border-color: var(--border-accent); }
+  .knowledge-header {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.1rem 1.5rem; cursor: pointer; user-select: none;
+    transition: background 0.2s ease;
+  }
+  .knowledge-header:hover { background: var(--bg-card-hover); }
+  .knowledge-icon {
+    font-size: 1.3rem; flex-shrink: 0; width: 36px; text-align: center;
+  }
+  .knowledge-name {
+    font-family: 'Cinzel', serif; font-weight: 600; font-size: 0.95rem; flex-grow: 1;
+  }
+  .knowledge-tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-muted); flex-shrink: 0;
+  }
+  .knowledge-toggle {
+    color: var(--text-muted); transition: transform 0.3s ease; flex-shrink: 0;
+  }
+  .knowledge-card.open .knowledge-toggle { transform: rotate(180deg); }
+  .knowledge-body { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; }
+  .knowledge-card.open .knowledge-body { max-height: 12000px; }
+  .knowledge-content {
+    padding: 0 1.5rem 1.5rem; border-top: 1px solid var(--border);
+  }
+  .knowledge-content p { font-size: 0.92rem; }
+  .knowledge-content h4 { font-size: 0.88rem; margin-top: 1.25rem; color: var(--gold); }
+  .knowledge-content h5 {
+    font-family: 'Cinzel', serif; font-weight: 600; font-size: 0.85rem;
+    color: var(--text-primary); margin: 1rem 0 0.5rem;
+  }
+  .skill-list { list-style: none; margin: 0.5rem 0 1rem; }
+  .skill-list li {
+    font-size: 0.88rem; color: var(--text-secondary);
+    padding: 0.35rem 0 0.35rem 1.2rem; position: relative;
+    border-bottom: none;
+  }
+  .skill-list li::before {
+    content: '◆'; position: absolute; left: 0; color: var(--gold-dim);
+    font-size: 0.5rem; top: 0.55rem;
+  }
+  .knowledge-warning {
+    background: var(--bg-tertiary); border: 1px solid var(--border);
+    border-radius: 6px; padding: 0.75rem 1rem; margin-top: 1rem;
+    font-size: 0.82rem; color: var(--text-muted); font-style: italic;
+  }
+
+  /* ── Oath ── */
+  .oath-block {
+    text-align: center; padding: 3rem 2rem; margin: 3rem 0;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; position: relative;
+  }
+  .oath-block::before, .oath-block::after {
+    content: '✦'; position: absolute; font-size: 0.8rem;
+    color: var(--gold-dim); opacity: 0.5;
+  }
+  .oath-block::before { top: 1.5rem; left: 50%; transform: translateX(-50%); }
+  .oath-block::after { bottom: 1.5rem; left: 50%; transform: translateX(-50%); }
+  .oath-block p {
+    font-size: 1.15rem; font-style: italic; color: var(--text-primary);
+    line-height: 1.85; max-width: 650px; margin: 0 auto;
+  }
+
+  /* ── Colophon ── */
+  .colophon {
+    text-align: center; padding: 4rem 2rem;
+    border-top: 1px solid var(--border); margin-top: 4rem;
+  }
+  .colophon p {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.1em; color: var(--text-muted);
+  }
+  .colophon .sigil-sm { width: 40px; height: 40px; margin: 0 auto 1.5rem; opacity: 0.3; }
+
+  /* ── Print / PDF ── */
+  @media print {
+    .top-bar, .scroll-indicator, .btn-icon, .tier-toggle, .knowledge-toggle,
+    .step-expand-icon { display: none !important; }
+    body { background: white !important; color: #1a1a1a !important; font-size: 10pt; }
+    body::before { display: none; }
+    .hero { min-height: auto; padding: 2rem 0; page-break-after: always; }
+    .article-section { page-break-inside: avoid; }
+    .tier-body, .knowledge-body, .step-detail {
+      max-height: none !important; overflow: visible !important;
+    }
+    .tier-content, .knowledge-content { border-top: 1px solid #ccc; }
+    * {
+      color: #1a1a1a !important; background: white !important;
+      border-color: #ccc !important; box-shadow: none !important;
+    }
+    .section-header::after { background: #333 !important; }
+    .gold, .tier-badge, .section-number, .amendment-label,
+    .safeguard-label, .toc-num, .principle-num { color: #555 !important; }
+    a { color: #333 !important; }
+    .step-detail-inner { border-left-color: #999 !important; }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .top-bar { padding: 0.6rem 1rem; }
+    .top-bar-brand { font-size: 0.7rem; letter-spacing: 0.1em; }
+    .hero { padding: 5rem 1.25rem 3rem; }
+    .content, .toc-section { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .toc-grid { grid-template-columns: 1fr; }
+    .principle-grid { grid-template-columns: 1fr; }
+    .tier-header { padding: 1rem 1.25rem; flex-wrap: wrap; }
+    .tier-content { padding: 0 1.25rem 1.25rem; }
+    .knowledge-header { padding: 1rem 1.25rem; }
+    .knowledge-content { padding: 0 1.25rem 1.25rem; }
+    .oath-block { padding: 2rem 1.25rem; }
+    .btn-icon span.label-text { display: none; }
+    .step-detail { margin-left: 1.5rem; }
+  }
+
+  @media (max-width: 480px) {
+    html { font-size: 15px; }
+    .hero h1 { font-size: 1.8rem; }
+    .tier-pop, .knowledge-tag { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Top Bar ── -->
+<nav class="top-bar">
+  <div class="top-bar-brand">The Resilience Constitution</div>
+  <div class="top-bar-actions">
+    <button class="btn-icon" onclick="toggleTheme()" id="themeBtn" title="Toggle light/dark mode">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <span class="label-text">Theme</span>
+    </button>
+    <button class="btn-icon" onclick="window.print()" title="Export to PDF">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      <span class="label-text">PDF</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<header class="hero">
+  <div class="hero-sigil">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="46" stroke="var(--gold)" stroke-width="1" opacity="0.3"/>
+      <circle cx="50" cy="50" r="34" stroke="var(--gold)" stroke-width="0.75" opacity="0.2"/>
+      <path d="M50 8 L56 38 L86 38 L62 56 L68 86 L50 68 L32 86 L38 56 L14 38 L44 38 Z" stroke="var(--gold)" stroke-width="1.5" fill="none" opacity="0.5"/>
+      <circle cx="50" cy="50" r="4" fill="var(--gold)" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="hero-label">A Living Framework for Civilization After Reset</div>
+  <h1>The Resilience Constitution<span>From Survival to Sovereignty</span></h1>
+  <p class="hero-subtitle">A scalable governance framework designed to preserve individual liberty, distribute power, and guide human communities from band-level survival through regional civilization.</p>
+  <div class="hero-divider"></div>
+  <p class="hero-quote">"The measure of a civilization is not what it builds at its peak,<br>but what it preserves through the darkness."</p>
+  <div class="scroll-indicator">
+    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</header>
+
+<!-- ── Table of Contents ── -->
+<section class="toc-section">
+  <div class="section-header">
+    <span class="section-number">Navigation</span>
+    <h2 class="section-title">Contents</h2>
+  </div>
+  <div class="toc-grid">
+    <a class="toc-item" href="#preamble"><span class="toc-num">00</span><span class="toc-label">The Preamble & Oath</span></a>
+    <a class="toc-item" href="#rights"><span class="toc-num">01</span><span class="toc-label">Inalienable Rights</span></a>
+    <a class="toc-item" href="#governance"><span class="toc-num">02</span><span class="toc-label">Governance by Scale</span></a>
+    <a class="toc-item" href="#leadership"><span class="toc-num">03</span><span class="toc-label">Leadership & Accountability</span></a>
+    <a class="toc-item" href="#economy"><span class="toc-num">04</span><span class="toc-label">Economy & Resources</span></a>
+    <a class="toc-item" href="#defense"><span class="toc-num">05</span><span class="toc-label">Defense & Security</span></a>
+    <a class="toc-item" href="#knowledge"><span class="toc-num">06</span><span class="toc-label">Knowledge & Education</span></a>
+    <a class="toc-item" href="#justice"><span class="toc-num">07</span><span class="toc-label">Justice & Dispute Resolution</span></a>
+    <a class="toc-item" href="#culture"><span class="toc-num">08</span><span class="toc-label">Culture & Identity</span></a>
+    <a class="toc-item" href="#amendments"><span class="toc-num">09</span><span class="toc-label">Amendment & Evolution</span></a>
+    <a class="toc-item" href="#steps"><span class="toc-num">10</span><span class="toc-label">Key Steps to Execute</span></a>
+    <a class="toc-item" href="#closing"><span class="toc-num">11</span><span class="toc-label">Closing Declaration</span></a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- ── MAIN BODY ── -->
+<!-- ══════════════════════════════════════════ -->
+<main class="content">
+
+  <!-- ════════════ PREAMBLE ════════════ -->
+  <section class="article-section" id="preamble">
+    <div class="section-header">
+      <span class="section-number">Article 00</span>
+      <h2 class="section-title">The Preamble & Oath</h2>
+    </div>
+    <div class="oath-block">
+      <p>We, the survivors and inheritors of the Earth, acknowledging that civilization is not guaranteed but earned through vigilance, cooperation, and respect for every person's sovereignty — do establish this living constitution. We refuse tyranny in all its forms. We build not merely to survive, but to create a life worth defending. Every person born free shall remain free. Every leader serves at the pleasure of the people. Every law must justify its burden on liberty or be struck down.</p>
+    </div>
+    <p>This framework assumes a post-catastrophic environment in which prior institutional structures have collapsed. It is designed to scale from a handful of survivors to a thriving regional civilization, never losing sight of one non-negotiable principle: <strong>the individual is sovereign, and governance exists only to protect that sovereignty.</strong></p>
+  </section>
+
+  <!-- ════════════ RIGHTS (EXPANDED) ════════════ -->
+  <section class="article-section" id="rights">
+    <div class="section-header">
+      <span class="section-number">Article 01</span>
+      <h2 class="section-title">Inalienable Rights</h2>
+    </div>
+
+    <p class="section-intro">These rights are not granted by any government or council. They are inherent to every human being and cannot be suspended, voted away, or overridden by any majority.</p>
+
+    <div class="principle-grid">
+      <div class="principle-card">
+        <div class="principle-num">I</div>
+        <div class="principle-title">Sovereignty of Self</div>
+        <p class="principle-text">Every person owns their body, mind, labor, and conscience. No person or group may compel another's body, beliefs, or speech.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">II</div>
+        <div class="principle-title">Right to Bear Arms</div>
+        <p class="principle-text">Every person may arm themselves for defense of self, family, and community. This right shall not be infringed, diluted, or made conditional upon registration.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">III</div>
+        <div class="principle-title">Right to Property</div>
+        <p class="principle-text">What a person builds, grows, trades for, or creates is theirs. Seizure requires unanimous consent of a jury of peers — never by decree alone.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">IV</div>
+        <div class="principle-title">Freedom of Movement</div>
+        <p class="principle-text">No person may be confined, banished, or prevented from leaving a community except during an active, externally verified security threat.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">V</div>
+        <div class="principle-title">Freedom of Speech & Dissent</div>
+        <p class="principle-text">All speech is protected, including criticism of leaders, traditions, and the constitution itself. Suppression of dissent is a removal-worthy offense for any leader.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">VI</div>
+        <div class="principle-title">Right to Exit</div>
+        <p class="principle-text">Any person may leave any community at any time, taking their personal property. No community may hold a person against their will under any pretense.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">VII</div>
+        <div class="principle-title">Right to Privacy</div>
+        <p class="principle-text">A person's dwelling, possessions, writings, and communications shall not be searched or seized without sworn evidence of specific wrongdoing reviewed by a neutral party.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">VIII</div>
+        <div class="principle-title">Right to Fair Trial</div>
+        <p class="principle-text">No punishment without public hearing. The accused chooses their advocate. The burden of proof rests with the accuser. Punishments shall be proportional and never cruel.</p>
+      </div>
+    </div>
+
+    <!-- ── NEW: Exception Definitions & Safeguards ── -->
+    <h3>Defining &amp; Limiting Exceptions</h3>
+    <p>Several rights above reference conditional language — "externally verified security threat," "sworn evidence," "neutral party." These phrases are deliberate escape valves for extreme scenarios, but every escape valve is a vulnerability. Below we define each exception with surgical precision so no leader, council, or faction may exploit ambiguity to erode these rights.</p>
+
+    <div class="safeguard-block">
+      <span class="safeguard-label">Exception 1 — "Externally Verified Security Threat" (Right IV)</span>
+      <p><strong>What qualifies as a security threat:</strong> An imminent physical danger to the community from an identified external source — an approaching hostile force, a verified incoming natural disaster, or a confirmed epidemic with active transmission within the perimeter. Speculative risks, political disagreements, resource disputes with neighbors, and internal dissent do <strong>not</strong> qualify.</p>
+      <p><strong>Who determines it:</strong> No single person. A threat declaration requires <strong>three independent confirmations</strong> from three separate individuals who have directly witnessed or verified the threat. At Band level, these are any three adults. At Village level and above, at least one must be a designated Scout or Watch member, one must be a non-leadership civilian, and one must be the elected Mediator or a Tribunal Judge. This triangulation prevents a leader from fabricating a threat to consolidate power.</p>
+      <p><strong>"Externally verified" means:</strong> The threat must originate outside the community and be confirmed by someone who is not the person proposing the restriction. If the threat is a hostile group, at least one confirming witness must have seen them directly. If the threat is natural (flood, fire, storm), physical evidence must be observable by any member who wishes to verify.</p>
+      <p><strong>Duration:</strong> Movement restriction under this exception lasts a maximum of <strong>72 hours</strong>. After 72 hours, the restriction automatically expires unless renewed by a two-thirds vote of all adults (Band/Village) or the Assembly (Township+). Renewals last 72 hours each, with a hard cap of 14 days total. After 14 days, the restriction is void regardless of circumstances — the community must adapt its defense strategy rather than perpetually restricting movement.</p>
+      <p><strong>Scope:</strong> The restriction may only limit <strong>outbound movement through specific threat-facing routes</strong> — never general confinement to quarters, never restriction of movement within the community, and never prevention of departure through safe routes. A person who accepts the risk may leave through a threatened route after being formally warned; they may not be physically stopped.</p>
+    </div>
+
+    <div class="safeguard-block">
+      <span class="safeguard-label">Exception 2 — "Sworn Evidence" &amp; "Neutral Party" (Right VII)</span>
+      <p><strong>Sworn evidence means:</strong> A specific, written (or witnessed oral) accusation naming the person, the alleged offense, the evidence supporting it, and where the evidence may be found. "We think they're hiding something" is not sworn evidence. The accuser must attach their name and stake their reputation — false sworn evidence carries the same penalty the accused would have faced.</p>
+      <p><strong>Neutral party means:</strong> A person who has no direct interest in the outcome. At Band level, this is the most recently departed Steward or the person elected specifically as Mediator. At Village level, the elected Mediator. At Township+, a sitting Judge who was not involved in the investigation. If no neutral party can be found (everyone has a conflict), three randomly selected adults serve as a review panel. The accused may challenge the neutrality of the reviewer and request a replacement — one challenge is automatic, a second requires the Council's approval.</p>
+      <p><strong>Process:</strong> The neutral party reviews the sworn evidence privately, determines whether it meets the specificity standard, and only then authorizes a search — which must be conducted in the presence of the accused (or their chosen representative) and the neutral party. Anything found outside the scope of the sworn evidence is inadmissible and must be returned or ignored. Fishing expeditions are unconstitutional.</p>
+    </div>
+
+    <div class="safeguard-block">
+      <span class="safeguard-label">Exception 3 — Preventing Abuse of Emergency Declarations</span>
+      <p><strong>The Emergency Exploitation Problem:</strong> Throughout human history, "emergency powers" have been the single most common mechanism for tyranny. A leader declares a crisis, suspends rights "temporarily," and the temporary becomes permanent. This constitution addresses this with a layered failsafe:</p>
+      <p><strong>Layer 1 — No single person may declare an emergency.</strong> Emergencies require the three-witness verification system described above, plus a majority vote of the Council or Assembly within 24 hours. If the vote is not held within 24 hours, the emergency is void.</p>
+      <p><strong>Layer 2 — Emergencies cannot suspend Inalienable Rights.</strong> Not a single one. Not partially. Not temporarily. The emergency may trigger defense mobilization, resource rationing, or movement advisories — but never the suspension of speech, arms, property, trial rights, exit rights, or privacy beyond the narrow search provisions above.</p>
+      <p><strong>Layer 3 — The 30/90 Rule.</strong> Emergencies expire automatically at 30 days. Extension requires a two-thirds vote. Maximum duration is 90 days. After 90 days, the situation is no longer an "emergency" — it is a new reality that must be governed through normal constitutional processes.</p>
+      <p><strong>Layer 4 — The Abuse Clause.</strong> Any leader who is found to have fabricated, exaggerated, or prolonged an emergency for personal or political advantage is permanently barred from holding any office and faces trial for violation of the constitutional oath. The burden of proof shifts to the leader — they must demonstrate the emergency was genuine, not the accuser must prove it was fabricated.</p>
+    </div>
+
+    <div class="amendment-block">
+      <span class="amendment-label">The Anti-Tyranny Bright Line</span>
+      <p>If any right listed in this Article is suspended for any reason, by any person, at any level of governance — that act is void on its face. No vote can authorize it. No emergency can justify it. Any person who enforces a suspended right is personally liable, and any citizen may refuse compliance without penalty. This is the non-negotiable line. Everything else in this document can be amended. This cannot.</p>
+    </div>
+  </section>
+
+  <!-- ════════════ GOVERNANCE ════════════ -->
+  <section class="article-section" id="governance">
+    <div class="section-header">
+      <span class="section-number">Article 02</span>
+      <h2 class="section-title">Governance by Scale</h2>
+    </div>
+
+    <p class="section-intro">Governance must grow with population — never ahead of it. The default state is maximum freedom. Every new rule, role, or institution must clear a high bar: does it protect liberty or does it erode it?</p>
+
+    <div class="tier-grid">
+      <div class="tier-card open">
+        <div class="tier-header" onclick="toggleTier(this)">
+          <span class="tier-badge band">Band</span>
+          <span class="tier-name">The Band</span>
+          <span class="tier-pop">1 — 50</span>
+          <span class="tier-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+        <div class="tier-body"><div class="tier-content">
+          <h4>Structure: Direct Democracy</h4>
+          <p>Every adult has an equal voice. Decisions are made by open council — a physical gathering where every member may speak. A simple majority passes routine decisions. A supermajority of two-thirds is required for any rule that restricts individual behavior.</p>
+          <h4>Leadership</h4>
+          <p>A single <strong>Steward</strong> is chosen by consensus for a term of six months, renewable once. The Steward does not rule — they coordinate. They organize meetings, delegate immediate tasks during emergencies, and serve as the voice of the group to outsiders. Any three members may call a vote to replace the Steward at any time.</p>
+          <h4>Key Roles to Fill</h4>
+          <p>Water & Sanitation Lead, Food Coordinator, Scout/Security Watchperson, Medic or Health Lead, Knowledge Keeper (records oral and written knowledge). Roles are voluntary first, assigned by lot if unfilled.</p>
+          <h4>Conflict</h4>
+          <p>Disputes are mediated by the Steward and one mutually agreed elder. If unresolved, a council vote decides. Exile is a last resort, requires unanimous agreement, and the exiled person leaves with their property.</p>
+        </div></div>
+      </div>
+
+      <div class="tier-card">
+        <div class="tier-header" onclick="toggleTier(this)">
+          <span class="tier-badge village">Village</span>
+          <span class="tier-name">The Village</span>
+          <span class="tier-pop">51 — 500</span>
+          <span class="tier-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+        <div class="tier-body"><div class="tier-content">
+          <h4>Structure: Council Republic</h4>
+          <p>Direct democracy becomes impractical. Neighborhoods or clusters of 25–50 people each elect one <strong>Councilor</strong> to a Village Council. All adults retain the right to attend open sessions, propose agenda items, and call referendums on any decision by gathering signatures from 10% of the adult population.</p>
+          <h4>Leadership</h4>
+          <p>A <strong>Village Reeve</strong> is elected by the full adult population for a one-year term, limited to two consecutive terms. The Reeve executes Council decisions, manages daily operations, and commands the village militia during declared emergencies only. The Reeve has no veto — they serve the Council.</p>
+          <h4>New Institutions</h4>
+          <p><strong>The Commons</strong> — shared resources (water, critical tools, seeds, medical supplies) managed by a three-person elected board. <strong>The Moot</strong> — a monthly open assembly where any villager may raise grievances, propose new rules, or challenge existing ones. <strong>The Trade Post</strong> — a designated role for managing inter-community barter and trade agreements.</p>
+          <h4>Taxation</h4>
+          <p>A flat contribution of labor or production (not to exceed 10% of output) funds shared infrastructure. Contributions are public record. Anyone may opt to contribute labor in lieu of goods.</p>
+        </div></div>
+      </div>
+
+      <div class="tier-card">
+        <div class="tier-header" onclick="toggleTier(this)">
+          <span class="tier-badge township">Township</span>
+          <span class="tier-name">The Township</span>
+          <span class="tier-pop">501 — 2,000</span>
+          <span class="tier-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+        <div class="tier-body"><div class="tier-content">
+          <h4>Structure: Separation of Powers Begins</h4>
+          <p>At this scale, concentrated power becomes dangerous. Three branches are established:</p>
+          <p><strong>The Assembly</strong> — elected representatives (1 per 100 people) who draft and vote on ordinances. <strong>The Executive</strong> — a Mayor elected at-large for a two-year term, limited to two terms. The Mayor enforces ordinances but cannot draft them. <strong>The Tribunal</strong> — three elected Judges who interpret disputes, hear rights violations, and can strike down ordinances that violate the Inalienable Rights.</p>
+          <h4>Checks & Balances</h4>
+          <p>The Assembly may remove the Mayor by two-thirds vote. The people may recall any official by petition of 15% of adults plus a majority recall vote. Judges serve staggered three-year terms to prevent capture. No person may hold two offices simultaneously. No immediate family members may hold concurrent offices.</p>
+          <h4>New Institutions</h4>
+          <p><strong>The Militia</strong> — every able adult trains quarterly. Command rotates among elected Captains. No standing army; the militia activates only for declared threats. <strong>The Archive</strong> — a dedicated records office preserving laws, maps, agricultural data, medical knowledge, and historical records. Destruction of Archives is a capital offense against the community. <strong>Apprenticeship Guilds</strong> — formalized knowledge transfer for critical trades: medicine, engineering, agriculture, metalwork, teaching.</p>
+        </div></div>
+      </div>
+
+      <div class="tier-card">
+        <div class="tier-header" onclick="toggleTier(this)">
+          <span class="tier-badge district">District</span>
+          <span class="tier-name">The District</span>
+          <span class="tier-pop">2,001 — 10,000</span>
+          <span class="tier-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+        <div class="tier-body"><div class="tier-content">
+          <h4>Structure: Federated Townships</h4>
+          <p>Multiple townships confederate. Each township retains internal sovereignty. The District handles inter-township disputes, shared defense, major trade routes, and pandemic-level health responses. <strong>A District does not govern individuals — it governs the relationships between townships.</strong></p>
+          <h4>Leadership</h4>
+          <p>A <strong>District Council</strong> composed of one delegate per township (chosen by each township's Assembly). A rotating <strong>District Chair</strong> serves six-month terms, facilitating but not ruling. A <strong>District Marshal</strong> commands joint militia operations only during declared emergencies, with a mandatory stand-down within 90 days.</p>
+          <h4>Critical Safeguards</h4>
+          <p>Any township may <strong>nullify</strong> a District decision within its borders by a two-thirds vote of its Assembly. Any township may secede from the District by a three-quarters vote of its adult population. The District may not levy taxes directly on individuals — it requests contributions from townships. A <strong>District Auditor</strong>, elected independently, reviews all District spending and publishes quarterly public reports.</p>
+          <h4>New Institutions</h4>
+          <p><strong>Inter-Township Courts</strong> for cross-border disputes. <strong>The Exchange</strong> — a standardized trade framework (weights, measures, currency if developed). <strong>The Academy</strong> — a shared institution for advanced education, research, and the preservation of pre-catastrophe knowledge.</p>
+        </div></div>
+      </div>
+
+      <div class="tier-card">
+        <div class="tier-header" onclick="toggleTier(this)">
+          <span class="tier-badge region">Region</span>
+          <span class="tier-name">The Region</span>
+          <span class="tier-pop">10,001 — 100,000</span>
+          <span class="tier-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+        <div class="tier-body"><div class="tier-content">
+          <h4>Structure: Constitutional Republic</h4>
+          <p>Multiple Districts form a Region. This is the <strong>maximum centralization this framework permits</strong>. The Region exists to defend shared borders, coordinate large-scale infrastructure (bridges, aqueducts, communication networks), and uphold the constitutional rights framework.</p>
+          <h4>Governance</h4>
+          <p><strong>The Senate</strong> — two delegates per District, elected by District populations directly. <strong>The Governor</strong> — elected at-large for a three-year term, limited to one term. The Governor executes Senate decisions, commands regional defense only during invasion, and has no authority over internal District or Township affairs. <strong>The High Court</strong> — five Justices, nominated by the Senate, confirmed by a popular vote, serving seven-year non-renewable terms. The High Court's sole function is to strike down any law, at any level, that violates the Inalienable Rights.</p>
+          <h4>Hard Limits on Power</h4>
+          <p>Regional government may not: regulate speech, disarm any population, impose religion, conscript labor outside wartime, or override Township governance on internal matters. Regional taxation is capped at 5% of District contributions — not individual income. A <strong>Sunset Clause</strong> applies to all Regional laws: every ordinance expires after five years unless actively renewed.</p>
+          <h4>The Sovereignty Failsafe</h4>
+          <p>If any three Districts unanimously declare that the Regional government has overstepped its authority, the Region is dissolved and must be reconstituted. This is the ultimate check — the governed can always disassemble the government.</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ LEADERSHIP ════════════ -->
+  <section class="article-section" id="leadership">
+    <div class="section-header">
+      <span class="section-number">Article 03</span>
+      <h2 class="section-title">Leadership & Accountability</h2>
+    </div>
+    <p class="section-intro">Power corrupts when it lacks consequence. Every leader under this framework serves at the pleasure of the people and is held to a higher standard than the citizens they serve.</p>
+    <h3>Universal Leadership Rules (All Scales)</h3>
+    <ul class="checklist">
+      <li><span class="check-mark"></span>No leader may hold any position for more than two consecutive terms at the same level.</li>
+      <li><span class="check-mark"></span>All leaders must publicly disclose their resources, trade agreements, and relationships that could create conflicts of interest.</li>
+      <li><span class="check-mark"></span>Leaders are subject to double penalties for offenses committed while in office.</li>
+      <li><span class="check-mark"></span>Any leader may be recalled by a petition of 15% of the population plus a simple majority vote.</li>
+      <li><span class="check-mark"></span>No leader may declare a permanent emergency. Emergencies expire in 30 days and require a two-thirds vote to extend, with a hard cap of 90 days.</li>
+      <li><span class="check-mark"></span>No leader may enrich themselves through their position. Post-service audits are mandatory.</li>
+      <li><span class="check-mark"></span>Leaders must physically reside within the community they serve. No absentee governance.</li>
+    </ul>
+    <h3>Selecting Leaders</h3>
+    <p>At the Band level, consensus. At Village level and above, elections use <strong>ranked-choice voting</strong> to prevent factional capture and ensure leaders have broad support rather than merely plurality backing. No political parties are formally recognized — candidates run as individuals on their record and proposals.</p>
+  </section>
+
+  <!-- ════════════ ECONOMY ════════════ -->
+  <section class="article-section" id="economy">
+    <div class="section-header">
+      <span class="section-number">Article 04</span>
+      <h2 class="section-title">Economy & Resources</h2>
+    </div>
+    <p class="section-intro">Free trade between willing parties is a natural right. The economy serves the people — not the government, not a class, and not a theory.</p>
+    <h3>Foundational Economic Principles</h3>
+    <p><strong>Private property is the engine of prosperity.</strong> What you build, grow, craft, or trade for belongs to you. Voluntary exchange is the primary economic mechanism. Barter is the default at small scale; commodity-backed currency may emerge at Township level and above when the community votes to adopt one.</p>
+    <p><strong>No monopoly on currency.</strong> If a currency is established, it must be backed by something tangible — grain stores, metal reserves, energy production. No fiat currency. No central bank with printing authority. Competing currencies are permitted.</p>
+    <h3>Resource Management by Scale</h3>
+    <p>At Band level, most resources are individually or family-owned with shared access to water and critical survival tools. As communities grow, a <strong>Commons system</strong> develops for resources that are non-excludable: water infrastructure, roads, defensive walls, medical facilities. The Commons is funded by flat-rate contributions (never progressive taxation on success) and managed by elected boards with full public transparency.</p>
+    <h3>Anti-Concentration Rules</h3>
+    <p>At District level and above, no single individual or family may control more than 25% of any critical resource (water, arable land, medical supplies, fuel). If concentration exceeds this threshold, the community may purchase the excess at fair market value through public negotiation — never by seizure.</p>
+    <div class="amendment-block">
+      <span class="amendment-label">Economic Liberty Clause</span>
+      <p>No person may be prohibited from engaging in any trade or profession. No licenses shall be required to practice a trade. Reputation, results, and voluntary guild certification are the market's quality controls — not government gatekeeping.</p>
+    </div>
+  </section>
+
+  <!-- ════════════ DEFENSE ════════════ -->
+  <section class="article-section" id="defense">
+    <div class="section-header">
+      <span class="section-number">Article 05</span>
+      <h2 class="section-title">Defense & Security</h2>
+    </div>
+    <p class="section-intro">A free people must be a defended people — but standing armies are the graveyard of republics.</p>
+    <h3>The Citizen-Defender Model</h3>
+    <p>Every able adult is part of the defense framework. From Band to Region, the principle is the same: there is no separate warrior class. Citizens train, citizens defend, citizens return to civilian life. This prevents a professional military from becoming a political force.</p>
+    <h3>Scaling Defense</h3>
+    <p><strong>Band (1–50):</strong> Every adult carries arms. Watches rotate nightly. The Steward coordinates but does not command. <strong>Village (51–500):</strong> A volunteer militia trains monthly. Two elected Captains rotate command quarterly. <strong>Township (501–2,000):</strong> Quarterly training musters. A three-person Defense Committee oversees readiness, reports to the Assembly. <strong>District (2,001–10,000):</strong> Township militias coordinate through a District Marshal activated only during declared threats. <strong>Region (10,001–100,000):</strong> A Regional Defense Compact coordinates border defense. The Governor commands only during invasion, with mandatory stand-down within 90 days of threat cessation.</p>
+    <div class="amendment-block">
+      <span class="amendment-label">The Civilian Supremacy Clause</span>
+      <p>No military commander may hold civil office during or within one year after active command. No martial law may suspend the Inalienable Rights. Any commander who refuses to stand down after an emergency is declared over is immediately stripped of rank and subject to trial.</p>
+    </div>
+  </section>
+
+  <!-- ════════════ KNOWLEDGE (EXPANDED) ════════════ -->
+  <section class="article-section" id="knowledge">
+    <div class="section-header">
+      <span class="section-number">Article 06</span>
+      <h2 class="section-title">Knowledge & Education</h2>
+    </div>
+
+    <p class="section-intro">Civilization dies the moment knowledge stops being transmitted. Preserving and spreading knowledge is not optional — it is a survival imperative equal to water and shelter.</p>
+
+    <h3>The Knowledge Mandate</h3>
+    <p>Every community, at every scale, must maintain a <strong>Knowledge Keeper</strong> — a designated person responsible for recording decisions, preserving technical information, and organizing the teaching of critical skills. At the Band level, this is oral tradition plus whatever written or physical records can be maintained. At the Township level and above, a formal Archive must exist with redundant copies stored in separate locations.</p>
+
+    <h3>Required Knowledge Domains</h3>
+    <p>Click any domain below to expand its core curriculum — the specific skills, techniques, and knowledge that must be preserved and taught. These are not suggestions; they are the backbone of survival. Each domain is maintained by its practitioners and taught through apprenticeship, not centralized instruction.</p>
+
+    <div class="knowledge-grid">
+
+      <!-- SURVIVAL -->
+      <div class="knowledge-card">
+        <div class="knowledge-header" onclick="toggleKnowledge(this)">
+          <span class="knowledge-icon">🔥</span>
+          <span class="knowledge-name">Survival</span>
+          <span class="knowledge-tag">Critical / Day 1</span>
+          <span class="knowledge-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+        <div class="knowledge-body"><div class="knowledge-content">
+          <p>These skills determine whether the first 90 days produce a living community or a cemetery. Every adult must be proficient in at least four of the following; every child over 10 must begin learning all of them.</p>
+
+          <h4>Water Procurement & Purification</h4>
+          <ul class="skill-list">
+            <li>Locating water sources: reading terrain for springs, seeps, and underground water (follow animal trails downhill, look for green vegetation in dry landscapes, dig in dry riverbeds at the outside bend)</li>
+            <li>Boiling: full rolling boil for a minimum of 1 minute (3 minutes above 6,500 ft elevation) kills bacteria, viruses, and parasites</li>
+            <li>Solar disinfection (SODIS): clear plastic bottles filled with water, placed in direct sunlight for 6+ hours — effective against most pathogens</li>
+            <li>Charcoal filtration: building layered filters using gravel, sand, and crushed charcoal from hardwood fires to remove sediment and some contaminants</li>
+            <li>Chemical treatment: using iodine (5 drops per liter, wait 30 min) or chlorine bleach (2 drops unscented per liter, wait 30 min) when available</li>
+            <li>Rainwater collection: setting up clean catchment surfaces, building storage cisterns, understanding seasonal patterns</li>
+          </ul>
+
+          <h4>Shelter Construction</h4>
+          <ul class="skill-list">
+            <li>Emergency shelters: lean-to, debris hut, snow cave — can be built in 1–3 hours with no tools</li>
+            <li>Site selection: elevated ground (avoid flood plains), natural windbreaks, proximity to water but above waterline, south-facing for solar warmth in northern hemisphere</li>
+            <li>Insulation principles: dead air space traps heat — pack walls with dry leaves, grass, or straw; minimum 6 inches of insulation in cold climates</li>
+            <li>Semi-permanent structures: wattle-and-daub walls (woven branches sealed with clay/mud mix), sod roofing, basic timber framing with notch joints</li>
+            <li>Waterproofing: bark shingles (overlap downhill), clay/mud plaster over wattle, thatch layering at minimum 45-degree pitch</li>
+            <li>Fire safety: hearth placement, spark screens, chimney draft principles, fire breaks around structures</li>
+          </ul>
+
+          <h4>Fire-Making</h4>
+          <ul class="skill-list">
+            <li>Friction fire: bow drill method (softwood fireboard, hardwood spindle, cord from plant fiber or sinew), hand drill for experienced practitioners</li>
+            <li>Flint and steel: striking high-carbon steel against flint or quartz to produce sparks onto char cloth or tinder fungus</li>
+            <li>Fire lay types: teepee (fast ignition), log cabin (sustained burn), long fire (cooking/warmth for groups), Dakota hole (concealed, wind-resistant)</li>
+            <li>Tinder preparation: collecting and drying birch bark, cattail fluff, dry grass bundles, fatwood (resinous pine heartwood), making char cloth from cotton</li>
+            <li>Fire maintenance: banking coals for overnight preservation, transporting fire using punk wood or slow-match</li>
+          </ul>
+
+          <h4>Navigation</h4>
+          <ul class="skill-list">
+            <li>Solar navigation: shadow-tip method (mark shadow tip, wait 15 min, mark again — line runs east-west), watch method using analog watch face</li>
+            <li>Stellar navigation: Polaris (North Star) identification via Big Dipper pointer stars; Southern Cross for southern hemisphere orientation</li>
+            <li>Terrain reading: using ridgelines, water flow direction, prevailing wind patterns, moss growth (unreliable alone, useful as confirmation)</li>
+            <li>Map-making: basic topographic sketching, pace counting for distance (average adult pace = ~2.5 ft), using landmarks as reference triangulation</li>
+            <li>Trail marking: blaze marks on trees, cairn building, directional stick indicators — standardize symbols community-wide</li>
+          </ul>
+
+          <h4>First Aid & Trauma Response</h4>
+          <ul class="skill-list">
+            <li>Bleeding control: direct pressure, elevation, tourniquet application (last resort — above the wound, note the time, do not loosen)</li>
+            <li>Fracture stabilization: splinting with rigid materials padded with cloth, immobilize joint above and below break</li>
+            <li>Burn treatment: cool running water for 10+ minutes (not ice), clean loose covering, never pop blisters, watch for infection</li>
+            <li>CPR basics: 30 chest compressions (hard and fast, center of chest) to 2 rescue breaths, continue until response or exhaustion</li>
+            <li>Wound cleaning: irrigate with cleanest available water under pressure, remove visible debris, close small wounds with butterfly strips or suture if trained</li>
+            <li>Shock recognition: pale/cool/clammy skin, rapid weak pulse, confusion — lay flat, elevate legs, maintain body temperature, do not give fluids if internal injury suspected</li>
+          </ul>
+
+          <h4>Foraging, Hunting & Trapping</h4>
+          <ul class="skill-list">
+            <li>Universal edibility test: skin contact test (8 hr), lip test (15 min), tongue test (15 min), chew-and-spit (15 min), small swallow (8 hr wait) — always test one plant part at a time</li>
+            <li>High-value wild foods to identify regionally: dandelion (entire plant edible), cattail (shoots, pollen, roots), acorns (leach tannins by soaking), pine (inner bark, needles for tea)</li>
+            <li>Snare construction: simple loop snare on game trails, figure-4 deadfall trigger, spring pole snare for rabbits and small game</li>
+            <li>Fishing without gear: hand lines from plant fiber, gorge hooks from bone or thorns, fish traps/weirs from woven sticks in streams</li>
+            <li>Game processing: field dressing (remove organs within 1 hour in warm weather), skinning, basic butchering, smoking and drying meat for preservation</li>
+          </ul>
+
+          <div class="knowledge-warning">Mastery standard: Every adult in the community should be able to independently secure water, build shelter, start fire, and navigate back to camp within 48 hours using no pre-made tools. Test annually.</div>
+        </div></div>
+      </div>
+
+      <!-- AGRICULTURE -->
+      <div class="knowledge-card">
+        <div class="knowledge-header" onclick="toggleKnowledge(this)">
+          <span class="knowledge-icon">🌾</span>
+          <span class="knowledge-name">Agriculture</span>
+          <span class="knowledge-tag">Critical / Month 1+</span>
+          <span class="knowledge-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+        <div class="knowledge-body"><div class="knowledge-content">
+          <p>Foraging and hunting sustain small bands. Agriculture sustains civilizations. The transition from gathering to growing is the single most important capability leap a community will make.</p>
+
+          <h4>Soil Management</h4>
+          <ul class="skill-list">
+            <li>Soil testing by hand: squeeze test (sandy = crumbles, clay = holds shape, loam = holds then crumbles — loam is ideal), pH testing with vinegar (fizz = alkaline) and baking soda (fizz = acidic)</li>
+            <li>Composting: layered green (nitrogen-rich: food scraps, fresh grass) and brown (carbon-rich: dry leaves, straw, wood chips) materials, turned every 2 weeks, ready in 2–6 months</li>
+            <li>Biochar: charcoal crushed and mixed into soil increases water retention and microbial habitat — burn wood slowly in low-oxygen pit, crush when cool</li>
+            <li>Cover cropping: planting clover, vetch, or rye in off-season to fix nitrogen, prevent erosion, and build organic matter — cut and turn into soil before planting</li>
+            <li>No-till principles: minimize soil disturbance to preserve fungal networks and soil structure; use mulch layers instead of plowing when possible</li>
+          </ul>
+
+          <h4>Seed Saving & Selection</h4>
+          <ul class="skill-list">
+            <li>Save seeds from the healthiest, most productive plants only — this is selective breeding and improves yields over generations</li>
+            <li>Open-pollinated varieties only (not hybrids, which don't breed true) — critical knowledge for long-term food security</li>
+            <li>Seed drying: air-dry for 1–2 weeks in shade, store in cool dark dry conditions, label with variety and date</li>
+            <li>Seed viability testing: place 10 seeds on damp cloth, keep moist for 7–10 days, count sprouts — below 60% germination means the seed stock needs refreshing</li>
+            <li>Isolation distances: corn (1 mile for wind pollination), squash (½ mile for insect pollination), tomatoes/beans (self-pollinating, minimal isolation needed)</li>
+          </ul>
+
+          <h4>Crop Rotation & Companion Planting</h4>
+          <ul class="skill-list">
+            <li>Four-field rotation: Year 1 legumes (fix nitrogen), Year 2 leafy greens (consume nitrogen), Year 3 fruiting crops (moderate feeders), Year 4 root crops (break up soil) — then repeat</li>
+            <li>The Three Sisters: corn (structure), beans (nitrogen fixation, climb corn), squash (ground cover, moisture retention) — proven polyculture system for millennia</li>
+            <li>Pest-deterring companions: marigolds repel nematodes, basil deters tomato hornworm, nasturtiums trap aphids away from crops</li>
+            <li>Never plant the same family in the same bed two years running — prevents soil-borne disease accumulation</li>
+          </ul>
+
+          <h4>Animal Husbandry</h4>
+          <ul class="skill-list">
+            <li>Priority animals for post-catastrophe: chickens (eggs, meat, pest control, fast reproduction), goats (milk, meat, brush clearing, hardy), rabbits (meat, fur, fast breeding, small footprint)</li>
+            <li>Breeding records: maintain lineage logs to prevent inbreeding — never breed parent to offspring or sibling to sibling; rotate breeding stock between communities</li>
+            <li>Basic veterinary: wound care, parasite identification (worms — check feces, external parasites — check skin/ears), quarantine protocols for sick animals</li>
+            <li>Pasture rotation: move animals every 2–4 weeks to prevent parasite buildup and allow grass recovery</li>
+          </ul>
+
+          <h4>Food Preservation</h4>
+          <ul class="skill-list">
+            <li>Drying/dehydrating: thin slices in sun or over low fire, store in sealed containers — works for meat (jerky), fruits, herbs, vegetables</li>
+            <li>Smoking: cold smoking (below 90°F) for preservation, hot smoking (126–176°F) for cooking and partial preservation — use hardwoods (oak, hickory, apple), never softwoods (pine, cedar)</li>
+            <li>Fermentation: sauerkraut (salt + cabbage, anaerobic), kimchi, vinegar from fruit, yogurt/cheese from animal milk — preserves food and adds probiotics</li>
+            <li>Root cellaring: underground or bermed storage at 32–40°F and 85–95% humidity for root vegetables, apples, cabbage — lasts 3–6 months</li>
+            <li>Salt curing: pack meat in salt (1 lb salt per 4 lb meat), dry for 2–4 weeks — extremely effective long-term preservation</li>
+            <li>Canning (when jars available): water bath for high-acid foods (fruits, pickles, tomatoes), pressure canning required for low-acid foods (vegetables, meat) — botulism risk if done improperly</li>
+          </ul>
+
+          <h4>Irrigation</h4>
+          <ul class="skill-list">
+            <li>Gravity-fed systems: divert water from higher elevation via channels or pipes — no energy input required, most reliable long-term solution</li>
+            <li>Swales: contour-following ditches that capture rainwater and allow slow infiltration into downhill planting areas</li>
+            <li>Drip irrigation: punctured containers or clay pot (olla) irrigation delivers water directly to root zones, reduces waste by 60–80% vs. flooding</li>
+            <li>Rainwater harvesting: 1 inch of rain on 1,000 sq ft of roof = ~600 gallons — build gutters and storage tanks as priority infrastructure</li>
+          </ul>
+
+          <div class="knowledge-warning">Mastery standard: Within Year 1, the community should produce at least 30% of its caloric needs from cultivated sources. By Year 3, target 80%. Seed stock must be maintained as a strategic reserve equal in importance to weapons and medicine.</div>
+        </div></div>
+      </div>
+
+      <!-- MEDICINE -->
+      <div class="knowledge-card">
+        <div class="knowledge-header" onclick="toggleKnowledge(this)">
+          <span class="knowledge-icon">⚕</span>
+          <span class="knowledge-name">Medicine</span>
+          <span class="knowledge-tag">Critical / Ongoing</span>
+          <span class="knowledge-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+        <div class="knowledge-body"><div class="knowledge-content">
+          <p>In a post-catastrophe world, a minor infection can kill. Medical knowledge is not a luxury — it is as critical as water. Every community must have at least two people with advanced medical training, and every adult should know the basics below.</p>
+
+          <h4>Herbalism & Natural Medicine</h4>
+          <ul class="skill-list">
+            <li>Willow bark (contains salicin, a precursor to aspirin): chew inner bark or brew tea for pain relief and fever reduction — do not give to children under 12</li>
+            <li>Yarrow: crushed fresh leaves applied to wounds slow bleeding and have mild antiseptic properties — also brewed as tea for fever</li>
+            <li>Plantain (the weed, not the banana): chewed or crushed leaf poultice draws out infection from stings, bites, and minor wounds</li>
+            <li>Garlic: raw crushed garlic has broad-spectrum antimicrobial properties — consume internally for respiratory infections, apply topically for wound antisepsis</li>
+            <li>Honey (raw, unprocessed): natural antibacterial agent for wound dressing — apply directly to burns and open wounds, cover with clean cloth</li>
+            <li>Echinacea: root tea or tincture supports immune response during early illness — not a cure, but a force multiplier for the body's own defenses</li>
+            <li>Elderberry: syrup from cooked berries (raw berries are toxic) for respiratory illness — antiviral properties supported by traditional and clinical evidence</li>
+          </ul>
+
+          <h4>Wound Care & Surgery</h4>
+          <ul class="skill-list">
+            <li>Wound irrigation: flush with cleanest available water using pressure (squeeze bottle or syringe) to remove debris — the single most important step in preventing infection</li>
+            <li>Suturing: use sterilized needle and thread (boiled for 20 min), close wound edges together without tension, remove stitches in 7–10 days — only suture clean wounds less than 6 hours old</li>
+            <li>Abscess drainage: identify fluctuant (soft, fluid-filled) swelling, sterilize blade, incise at lowest point, pack with clean cloth wick, allow drainage over days</li>
+            <li>Amputation (absolute last resort): only when tissue death threatens systemic infection and no other option exists — requires tourniquet, sterilized blade, means of closing the wound, and ongoing care; extremely high mortality without antibiotics</li>
+            <li>Sterilization: boiling instruments for 20 minutes, flame sterilization (hold in fire until red-hot, allow to cool), alcohol soak when available</li>
+          </ul>
+
+          <h4>Childbirth Assistance</h4>
+          <ul class="skill-list">
+            <li>Normal delivery: hands-off approach — support the mother's position of choice, support the baby's head during crowning, do not pull, allow natural delivery of placenta (may take up to 1 hour)</li>
+            <li>Danger signs: excessive bleeding (soaking more than one large cloth per hour), umbilical cord visible before baby (cord prolapse — get mother onto hands and knees, this is a life-threatening emergency), baby not breathing after 1 minute (clear airway, stimulate by rubbing back firmly)</li>
+            <li>Post-delivery: keep mother warm, encourage immediate breastfeeding (triggers uterine contraction, reduces bleeding), monitor for infection over following days (fever, foul-smelling discharge)</li>
+            <li>Every community must have at minimum two trained birth attendants — childbirth is the most common medical event and the most dangerous if mishandled</li>
+          </ul>
+
+          <h4>Disease Prevention & Sanitation</h4>
+          <ul class="skill-list">
+            <li>Latrine placement: minimum 200 feet from any water source, downhill from living areas, 18+ inches deep — cover deposits with soil or ash after each use</li>
+            <li>Hand washing: before food preparation, after latrine use, after handling sick individuals — ash and water works when soap is unavailable</li>
+            <li>Quarantine protocols: isolate individuals with fever + respiratory symptoms or diarrheal illness, designate a separate care area, assign dedicated caregivers who limit contact with general population</li>
+            <li>Water-borne disease prevention: never defecate near water sources, always purify drinking water, wash food preparation surfaces daily</li>
+            <li>Vector control: drain standing water to reduce mosquito breeding, use smoke to deter biting insects, keep food stores sealed against rodents</li>
+          </ul>
+
+          <h4>Dental Basics</h4>
+          <ul class="skill-list">
+            <li>Tooth cleaning: chew sticks from fibrous wood (willow, oak, neem), baking soda paste when available, salt water rinse daily</li>
+            <li>Abscess management: salt water rinse (1 tsp per cup, as hot as tolerable, 4–6 times daily), garlic clove against the gum, drainage if fluctuant</li>
+            <li>Emergency extraction: only when infection is spreading and no other option — requires sterilized pliers, firm grip on tooth at gum line, steady rocking motion (not pulling), pack socket with clean cloth, bite down for 30+ minutes</li>
+          </ul>
+
+          <div class="knowledge-warning">Mastery standard: Every adult should complete a 40-hour basic medical training within Year 1. At least two people per 50 should pursue advanced training (equivalent to paramedic level). Medical knowledge is never restricted or gatekept — it belongs to everyone.</div>
+        </div></div>
+      </div>
+
+      <!-- ENGINEERING -->
+      <div class="knowledge-card">
+        <div class="knowledge-header" onclick="toggleKnowledge(this)">
+          <span class="knowledge-icon">⚙</span>
+          <span class="knowledge-name">Engineering</span>
+          <span class="knowledge-tag">Priority / Month 3+</span>
+          <span class="knowledge-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+        <div class="knowledge-body"><div class="knowledge-content">
+          <p>Engineering is what separates a camp from a settlement, and a settlement from a civilization. These skills transform raw environment into durable infrastructure.</p>
+
+          <h4>Construction</h4>
+          <ul class="skill-list">
+            <li>Foundation principles: dig below frost line, use stone or gravel bed for drainage, level with water in a clear tube (water level)</li>
+            <li>Timber framing: post-and-beam using mortise and tenon joints (no nails needed), diagonal bracing for lateral stability</li>
+            <li>Masonry: dry-stone walling (no mortar, friction and gravity only), lime mortar (calcium carbonate burned to quickite, slaked with water), adobe bricks (clay + sand + straw, sun-dried)</li>
+            <li>Roofing hierarchy: thatch (easiest, 10–15 year lifespan if steep pitch), wood shingles (split, not sawn, 20+ years), slate or tile (permanent, requires kiln for tile)</li>
+            <li>Load calculations: rule of thumb for wood beams — span in feet divided by 2 = minimum depth in inches for residential loads</li>
+          </ul>
+
+          <h4>Metalwork</h4>
+          <ul class="skill-list">
+            <li>Forge construction: firebrick or clay-lined pit, bellows from wood and leather, charcoal fuel (coal if available) — can be operational within days</li>
+            <li>Basic blacksmithing: heating steel to cherry red (~1,400°F), hammer on anvil (large flat rock works) to shape, quench in water or oil for hardening</li>
+            <li>Essential first projects: knife blades, nails, hinges, hooks, axe heads, arrowheads, cooking implements</li>
+            <li>Scrap metal reclamation: salvaging steel from vehicles, buildings, appliances — car leaf springs make excellent knife and tool steel</li>
+          </ul>
+
+          <h4>Water Systems</h4>
+          <ul class="skill-list">
+            <li>Well digging: hand-dug wells to water table (line walls with stone or brick to prevent collapse), hand pump construction from PVC or metal pipe</li>
+            <li>Aqueduct principles: steady downward grade of 1–2% (1–2 ft drop per 100 ft of run), stone-lined channels or hollowed-log pipes</li>
+            <li>Ram pumps: use flowing water's own energy to pump a portion of that water uphill — no external power needed, runs 24/7</li>
+            <li>Filtration at scale: slow sand filter (layers of gravel and sand in large container, biological film develops on sand surface over 2–3 weeks, removes 90–99% of pathogens)</li>
+          </ul>
+
+          <h4>Energy Generation</h4>
+          <ul class="skill-list">
+            <li>Water wheel: overshot (most efficient, needs head height), undershot (works in flat streams), generates mechanical power for milling, sawing, bellows operation</li>
+            <li>Windmill: post mill design (entire structure rotates to face wind), gearing to convert rotation to useful work — wind above 8 mph needed for practical output</li>
+            <li>Charcoal production: slow-burn kiln (earth-covered mound of wood, burned with restricted airflow for 24–48 hours) — charcoal burns hotter and cleaner than wood, essential for metalwork</li>
+            <li>Biogas: anaerobic digestion of animal manure and food waste produces methane for cooking fuel — sealed tank, warm temperature, gas collection bladder</li>
+            <li>Salvaged solar/electrical: preserving and maintaining any recovered solar panels, batteries, wiring — this knowledge must be documented in detail before the last people who understand it are gone</li>
+          </ul>
+
+          <h4>Tool-Making</h4>
+          <ul class="skill-list">
+            <li>Edge tools from stone: flintknapping — percussion flaking for rough shape, pressure flaking for sharp edge — obsidian, flint, chert, and quartz are ideal materials</li>
+            <li>Rope and cordage: reverse-wrap technique using plant fibers (inner bark of basswood/linden, dogbane, nettle, yucca) — critical for construction, trapping, and binding</li>
+            <li>Adhesives: pine pitch glue (pine resin + charcoal powder + binder like beeswax or animal fat, heated and mixed), hide glue from animal skins</li>
+            <li>Preserving salvaged tools: oil metal surfaces to prevent rust, replace handles with hardwood (ash, hickory, oak), sharpen edge tools with sandstone or salvaged whetstones</li>
+          </ul>
+
+          <div class="knowledge-warning">Mastery standard: Within Year 1, the community must have at least one operational forge and one person trained in basic blacksmithing. By Year 3, the community should be capable of constructing permanent water-tight structures without salvaged materials.</div>
+        </div></div>
+      </div>
+
+      <!-- GOVERNANCE -->
+      <div class="knowledge-card">
+        <div class="knowledge-header" onclick="toggleKnowledge(this)">
+          <span class="knowledge-icon">⚖</span>
+          <span class="knowledge-name">Governance & Civic Knowledge</span>
+          <span class="knowledge-tag">Ongoing / All Scales</span>
+          <span class="knowledge-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+        <div class="knowledge-body"><div class="knowledge-content">
+          <p>If the people do not understand their own constitution, they cannot defend it. Civic knowledge is the immune system of a free society.</p>
+
+          <h4>Constitutional Literacy</h4>
+          <ul class="skill-list">
+            <li>Every person over 14 must be able to recite the eight Inalienable Rights from memory and explain what each one means in practice</li>
+            <li>Every adult must understand the governance tier they currently live under — what their leaders can and cannot do, how to recall them, how to propose amendments</li>
+            <li>Annual public reading of the full constitution at a community gathering — this is how oral societies kept their laws alive for millennia</li>
+          </ul>
+
+          <h4>Conflict Resolution & Negotiation</h4>
+          <ul class="skill-list">
+            <li>Active listening: restate the other person's position before presenting your own — most disputes are failures of understanding, not irreconcilable difference</li>
+            <li>Interest-based negotiation: identify what each party actually needs (interests) versus what they say they want (positions) — the solution usually lives in the gap between the two</li>
+            <li>Mediation framework: neutral third party facilitates, each side speaks uninterrupted, common ground identified first, disputed points addressed last, agreement documented in writing</li>
+            <li>De-escalation: lower your voice, slow your speech, acknowledge emotion before addressing content, offer face-saving exits — preventing violence is always cheaper than recovering from it</li>
+          </ul>
+
+          <h4>Record-Keeping & Accounting</h4>
+          <ul class="skill-list">
+            <li>Decision logs: every council meeting recorded with date, attendees, proposals, votes, outcomes — this is the community's institutional memory</li>
+            <li>Resource ledgers: track inputs and outputs for all Commons resources — transparency prevents corruption and enables planning</li>
+            <li>Census records: periodic population counts with skills inventory — knowing what your community can do is as important as knowing how many people you have</li>
+            <li>Trade records: document all inter-community agreements, terms, and outcomes — pattern recognition prevents repeating bad deals</li>
+          </ul>
+
+          <h4>Ethics & Power Awareness</h4>
+          <ul class="skill-list">
+            <li>Teach the historical patterns of tyranny: emergency powers that never expire, disarmament followed by control, information monopolies, scapegoating minorities, personality cults around leaders</li>
+            <li>Teach the warning signs: when a leader starts speaking of "the people" as a monolith rather than as individuals, when criticism is reframed as disloyalty, when transparency is sacrificed for "efficiency"</li>
+            <li>Every generation must learn these patterns — the price of forgetting is re-living them</li>
+          </ul>
+
+          <div class="knowledge-warning">Mastery standard: By age 16, every person should pass a civic literacy assessment (not a government test — a community-administered oral examination by three randomly selected adults). This is a prerequisite for full voting rights, not a gatekeeping mechanism — anyone who fails is retaught and retested, never excluded permanently.</div>
+        </div></div>
+      </div>
+
+      <!-- DEFENSE -->
+      <div class="knowledge-card">
+        <div class="knowledge-header" onclick="toggleKnowledge(this)">
+          <span class="knowledge-icon">🛡</span>
+          <span class="knowledge-name">Defense & Tactical Knowledge</span>
+          <span class="knowledge-tag">Critical / Ongoing</span>
+          <span class="knowledge-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+        <div class="knowledge-body"><div class="knowledge-content">
+          <p>A community that cannot defend itself will be absorbed by one that can. Defense knowledge is not about aggression — it is about making the cost of attacking your community higher than the benefit.</p>
+
+          <h4>Weapons Proficiency</h4>
+          <ul class="skill-list">
+            <li>Ranged weapons: bow construction (ash, yew, or osage orange stave, tillered to even bend), arrow making (straight shafts, fletching, broadhead or field point), crossbow construction at Township level</li>
+            <li>Firearms maintenance: cleaning, basic repair, ammunition reloading (when components are available), safe storage, and marksmanship fundamentals — trigger discipline, sight picture, breathing control</li>
+            <li>Edged weapons: knife fighting fundamentals (defense-first orientation), spear use (the most effective pre-gunpowder weapon for the least training), staff/club for non-lethal force</li>
+            <li>Improvised weapons: understanding force multipliers from common materials — knowledge to be taught, not a plan to be relied upon</li>
+          </ul>
+
+          <h4>Perimeter Security & Fortification</h4>
+          <ul class="skill-list">
+            <li>Layered defense: early warning (scouts, noise traps, observation posts), delay (barriers, ditches, thornbush hedgerows), engagement (defended positions with prepared fields of fire), fallback (pre-planned retreat routes and rally points)</li>
+            <li>Natural fortification: use terrain — hilltops, river bends, dense forest edges — to multiply a small group's defensive advantage</li>
+            <li>Constructed barriers: palisade walls (vertical logs, minimum 8 ft), earthen berms with interior fighting steps, ditch-and-berm combinations, reinforced gate with barring mechanism</li>
+            <li>Noise and light discipline: teach the entire community to reduce visibility and audible signature during threat conditions — no fires visible from outside, voices low, movement controlled</li>
+          </ul>
+
+          <h4>Communications</h4>
+          <ul class="skill-list">
+            <li>Signal systems: mirror flash codes (line-of-sight, daytime), smoke signals (pre-agreed patterns), drum/horn signals (pre-agreed patterns for alarm, all-clear, assembly)</li>
+            <li>Runner networks: designated fast runners with pre-planned routes between communities — the backbone of inter-settlement communication before technology recovery</li>
+            <li>Written codes: simple cipher systems for sensitive messages between allied communities — even a basic Caesar cipher defeats casual interception</li>
+            <li>Radio salvage and operation: if recovered, maintaining and operating radio equipment is a supreme priority — range, frequency management, scheduled check-ins with allied communities</li>
+          </ul>
+
+          <h4>Situational Awareness</h4>
+          <ul class="skill-list">
+            <li>Scouting protocols: regular patrol routes, dead drop reporting locations, map updates of surrounding territory within a 3-day march radius</li>
+            <li>Stranger protocols: how to safely approach, screen, and onboard newcomers without compromising security or violating the Right to Exit — designated meeting points outside the perimeter, interview by two non-leaders, never reveal full community layout to unverified individuals</li>
+            <li>Threat assessment: distinguish between curious travelers, refugees (potential allies), and hostile scouts — the default is caution tempered by humanity</li>
+          </ul>
+
+          <div class="knowledge-warning">Mastery standard: Every able adult should complete quarterly defense training. Every community member over 14 should know how to raise an alarm, where the rally point is, and what their role is during an emergency. Defense knowledge is distributed, never concentrated in a single leader.</div>
+        </div></div>
+      </div>
+
+      <!-- SCIENCE & HISTORY -->
+      <div class="knowledge-card">
+        <div class="knowledge-header" onclick="toggleKnowledge(this)">
+          <span class="knowledge-icon">🔭</span>
+          <span class="knowledge-name">Science & History</span>
+          <span class="knowledge-tag">Long-term / Civilization</span>
+          <span class="knowledge-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+        <div class="knowledge-body"><div class="knowledge-content">
+          <p>Science is the method by which we understand the world without relying on authority. History is the record of what happens when we forget. Both must be preserved not as fixed texts but as living practices.</p>
+
+          <h4>The Catastrophe Cycle</h4>
+          <ul class="skill-list">
+            <li>Document what happened: the nature of the catastrophe, its precursors, the timeline of collapse — this is the single most important historical record to maintain</li>
+            <li>Teach the cycle: if the disaster is cyclical (solar events, magnetic excursion, geological patterns), future generations must understand the timeline, the warning signs, and the preparations required</li>
+            <li>Prevent mythologization: record facts, not legends — within two generations, unrecorded events become myths, and myths lose their predictive value. The archive exists to keep the record factual.</li>
+            <li>Plan for recurrence: infrastructure, archive storage, and knowledge systems must be designed to survive or be rapidly rebuilt after the next event</li>
+          </ul>
+
+          <h4>Mathematics</h4>
+          <ul class="skill-list">
+            <li>Arithmetic: addition, subtraction, multiplication, division — the foundation of trade, accounting, construction, and resource management</li>
+            <li>Geometry: calculating area and volume for construction and agriculture, understanding angles for roofing pitch and fortification design, basic trigonometry for surveying and navigation</li>
+            <li>Measurement systems: standardize units within the community and between allied communities — a "foot" must mean the same thing to every builder</li>
+            <li>Basic statistics: understanding averages, trends, and probability — essential for crop planning, resource forecasting, and health tracking</li>
+          </ul>
+
+          <h4>Astronomy & Calendar</h4>
+          <ul class="skill-list">
+            <li>Solar calendar: tracking solstices and equinoxes using shadow markers (gnomon/sundial) — this determines planting seasons and is the foundation of agricultural planning</li>
+            <li>Lunar cycle: 29.5-day cycle visible to naked eye, useful for short-term scheduling, tide prediction in coastal areas, and cultural calendar</li>
+            <li>Star identification: key constellations for navigation (Ursa Major, Orion, Southern Cross), identifying planets vs. stars (planets don't twinkle), using star positions to determine season</li>
+            <li>Eclipse prediction: basic understanding of orbital mechanics to prevent superstitious panic — eclipses are predictable and harmless</li>
+          </ul>
+
+          <h4>Physics & Chemistry</h4>
+          <ul class="skill-list">
+            <li>Lever, wedge, pulley, inclined plane, screw, wheel-and-axle: the six simple machines — understanding these is understanding the foundation of all mechanical engineering</li>
+            <li>Heat transfer: conduction (direct contact), convection (fluid movement), radiation (infrared) — essential for shelter design, cooking, metallurgy, and food preservation</li>
+            <li>Basic chemistry: combustion (fire), oxidation (rust), fermentation (biology + chemistry), acid-base reactions (soil management, food preservation), distillation (purification, alcohol production)</li>
+            <li>Materials science: properties of wood, stone, clay, metal, glass — which material for which application, how to test and select, how to combine for composite materials</li>
+          </ul>
+
+          <h4>Historical Patterns</h4>
+          <ul class="skill-list">
+            <li>Rise and fall of civilizations: maintain a simplified record of how past civilizations grew, what made them strong, and what caused their collapse — the patterns repeat</li>
+            <li>Technology recovery roadmap: a prioritized list of technologies to recover and in what order — fire → metalwork → glass → optics → electricity → communication. Each enables the next.</li>
+            <li>Language preservation: maintain literacy in at least one widely-known language, document local terminology, create dictionaries — language loss is knowledge loss</li>
+          </ul>
+
+          <div class="knowledge-warning">Mastery standard: The Archive must contain, at minimum, a factual record of the catastrophe, a working calendar, basic mathematical references, and a technology recovery roadmap. These must exist in at least two physically separated copies. Any person who can teach one of these domains holds a position of honor — but never a position of exclusive authority over the knowledge.</div>
+        </div></div>
+      </div>
+
+    </div><!-- /knowledge-grid -->
+
+    <h3>Education Model</h3>
+    <p>Education is the responsibility of the community, not a centralized state apparatus. At Band and Village level, apprenticeship is the primary model — children and newcomers learn by working alongside skilled adults. At Township level, communal schools emerge, funded by the Commons but governed by parents and teachers — not by the Assembly. <strong>No governing body may dictate curriculum content beyond the Required Knowledge Domains.</strong> Intellectual freedom is as sacred as political freedom.</p>
+
+    <div class="amendment-block">
+      <span class="amendment-label">The Knowledge Sovereignty Clause</span>
+      <p>No governing body, guild, or individual may restrict access to any knowledge domain. No person may be required to obtain permission to learn, teach, or practice any skill. Knowledge Keepers serve the community as custodians, never as gatekeepers. The Archive is a public resource — any person may access it at any time. Falsifying, destroying, or restricting Archive records is an offense against the entire community. The only authority over curriculum is truth, tested by experience and open debate — never by decree.</p>
+    </div>
+  </section>
+
+  <!-- ════════════ JUSTICE ════════════ -->
+  <section class="article-section" id="justice">
+    <div class="section-header">
+      <span class="section-number">Article 07</span>
+      <h2 class="section-title">Justice & Dispute Resolution</h2>
+    </div>
+    <p class="section-intro">Justice must be swift, transparent, and proportional. Vengeance is not justice. Bureaucratic delay is a form of injustice.</p>
+    <h3>Principles of Justice</h3>
+    <p><strong>Restitution over punishment.</strong> The goal of justice is to make the harmed party whole — not to inflict suffering on the offender. Theft is repaid with return plus labor. Destruction is repaid with rebuilding. Only when restitution is impossible or the offense threatens community survival (murder, betrayal in wartime, predation on the vulnerable) does punitive justice apply.</p>
+    <h3>Scaling Justice</h3>
+    <p><strong>Band:</strong> Mediation by the Steward and an agreed-upon elder. Council vote for serious matters. <strong>Village:</strong> A Mediator elected for one-year terms handles disputes. Serious offenses go to a jury of seven randomly selected adults. <strong>Township+:</strong> A formal Tribunal system with elected judges, sworn advocates, jury trials, and the right to appeal up one level. No secret courts. No secret evidence. All proceedings are public.</p>
+    <div class="amendment-block">
+      <span class="amendment-label">Protections of the Accused</span>
+      <p>No person shall be imprisoned before trial for more than 14 days. The accused has the right to face their accuser, present evidence, and choose their own advocate. Confession obtained through force or duress is void. Double jeopardy is prohibited. Cruel and unusual punishments are prohibited — this includes torture, mutilation, and indefinite confinement. Punishment scales to the offense, never to the identity of the offender.</p>
+    </div>
+  </section>
+
+  <!-- ════════════ CULTURE ════════════ -->
+  <section class="article-section" id="culture">
+    <div class="section-header">
+      <span class="section-number">Article 08</span>
+      <h2 class="section-title">Culture & Identity</h2>
+    </div>
+    <p class="section-intro">A tribe without culture is just a crowd. Culture is the shared story that gives people a reason to sacrifice for each other — not because they're forced to, but because they belong to something worth defending.</p>
+    <h3>Building Culture Without Coercion</h3>
+    <p>Culture cannot be mandated. It emerges from shared experience, shared hardship, and shared celebration. The framework encourages but does not require:</p>
+    <p><strong>Founding Stories</strong> — every community should maintain the narrative of how it was established, who its founders were, what they overcame. These stories are told at gatherings and passed to children. They are the community's mythology, and they matter.</p>
+    <p><strong>Seasonal Gatherings</strong> — regular celebrations tied to harvests, solstices, or community milestones. These are the social glue that builds trust and belonging across families.</p>
+    <p><strong>Rites of Passage</strong> — marking the transition from child to adult (typically at 16) with a community-recognized challenge or trial. This gives young people a clear threshold and a sense of earned belonging.</p>
+    <p><strong>The Creed</strong> — a short, memorable statement of shared values that every member can recite. Not a loyalty oath, but a reminder of what the community stands for. It should be brief enough to carve in wood.</p>
+    <div class="amendment-block">
+      <span class="amendment-label">The Freedom of Belief Clause</span>
+      <p>No religion, philosophy, or belief system shall be established, endorsed, or suppressed by any governing body. All faiths and worldviews are welcome. Religious practice is free. Religious compulsion is prohibited. The community's shared culture is civic, not theological.</p>
+    </div>
+  </section>
+
+  <!-- ════════════ AMENDMENTS ════════════ -->
+  <section class="article-section" id="amendments">
+    <div class="section-header">
+      <span class="section-number">Article 09</span>
+      <h2 class="section-title">Amendment & Evolution</h2>
+    </div>
+    <p class="section-intro">A constitution that cannot change will eventually be overthrown. One that changes too easily will erode. The amendment process must be difficult enough to prevent whims but accessible enough to prevent revolution.</p>
+    <h3>Amendment Process</h3>
+    <p>Any adult may propose an amendment. At Band and Village level, amendments require a three-quarters supermajority of all adults after a minimum 30-day public deliberation period. At Township level and above, amendments must pass the Assembly by two-thirds, then be ratified by a three-quarters popular vote after 60 days of public comment.</p>
+    <h3>Unamendable Provisions</h3>
+    <p>The Inalienable Rights (Article 01) may <strong>never</strong> be amended to reduce their scope. Rights may be added; they may never be subtracted. The Right to Exit may never be removed. The term limits may never be extended. The people's right to dissolve their government may never be revoked.</p>
+    <div class="amendment-block">
+      <span class="amendment-label">The Sunset Review</span>
+      <p>Every ten years, the entire constitution (except the Inalienable Rights) undergoes a public review. A Constitutional Convention of randomly selected citizens plus elected delegates examines every article, hears public testimony, and may propose revisions. This ensures the framework evolves with the people rather than fossilizing into irrelevance.</p>
+    </div>
+  </section>
+
+  <!-- ════════════ KEY STEPS (EXPANDED) ════════════ -->
+  <section class="article-section" id="steps">
+    <div class="section-header">
+      <span class="section-number">Article 10</span>
+      <h2 class="section-title">Key Steps to Execute</h2>
+    </div>
+
+    <p class="section-intro">Knowing the framework is not enough. Here is the operational sequence — the order in which a community must act to go from scattered survivors to a functioning society. Click any step to expand its operational detail.</p>
+
+    <!-- PHASE 1 -->
+    <h3>Phase 1 — Immediate Survival (Days 1–90)</h3>
+    <div class="checklist">
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Secure water.</strong> Find, purify, and protect a reliable water source before anything else.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <p>Water is non-negotiable — a human dies in 3 days without it. This is your first priority, before shelter, before security, before anything.</p>
+          <p><strong>Day 1 Actions:</strong></p>
+          <ul class="step-sub">
+            <li>Send two-person scout teams in each cardinal direction to locate water sources within a 2-mile radius. Look for streams, springs, ponds, wells, or intact plumbing systems.</li>
+            <li>Assess water quality visually (clarity, odor, flow — moving water is safer than stagnant) and test basic potability with the smell test (sulfur = possible contamination, chemical odor = avoid).</li>
+            <li>Establish an immediate purification method: boiling is the most reliable with minimal equipment. Set up a dedicated fire pit for water boiling — this fire stays lit.</li>
+            <li>Designate a Water Lead — one person whose sole job for the first week is ensuring clean water supply for the group. Every other role is secondary to this one.</li>
+          </ul>
+          <p><strong>Week 1 Actions:</strong></p>
+          <ul class="step-sub">
+            <li>Establish a protected water collection point. Mark it clearly. Post a standing rule: no washing, defecation, or animal activity within 200 feet upstream.</li>
+            <li>Build or designate water storage — salvaged containers, jerry cans, barrels, or lined pits. Target: 1 gallon per person per day minimum (2 gallons in hot climates).</li>
+            <li>Begin constructing a basic charcoal filter for supplementary purification. Layers: gravel (bottom), coarse sand, charcoal, fine sand, gravel (top). Water flows through by gravity.</li>
+            <li>Inventory all water purification resources: bleach, iodine tablets, pots for boiling, clear bottles for SODIS. Ration chemical purifiers — they are finite.</li>
+          </ul>
+          <p><strong>Month 1 Goal:</strong> Reliable daily water supply of 1+ gallon per person from a protected source, with at least two purification methods operational and a 3-day emergency reserve stored.</p>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Establish shelter.</strong> Build or secure defensible living quarters for all members.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <p>Shelter protects against exposure (the #1 wilderness killer), provides security, and creates the psychological anchor point of "home" that a community needs to stabilize.</p>
+          <p><strong>Site Selection Criteria (choose before building):</strong></p>
+          <ul class="step-sub">
+            <li>Elevated ground — above flood plains, not in valleys where cold air pools. Hilltops are ideal for defense but exposed to wind; mid-slope with a windbreak is the sweet spot.</li>
+            <li>Within 15 minutes of water source, but not directly adjacent (flood risk, insect density, sanitation contamination risk).</li>
+            <li>Natural defensive features: river on one side, cliff face, dense forest that can be cleared for a perimeter — reduce the number of directions you need to watch.</li>
+            <li>Building materials nearby: timber, stone, clay. Don't settle where you'll have to haul everything a mile to build.</li>
+            <li>Arable land within walking distance — you will need to farm here eventually. Plan for it now.</li>
+          </ul>
+          <p><strong>Day 1–7:</strong> Emergency shelters for everyone — tarps, lean-tos, or occupation of existing structures. Priority is staying dry and warm, not building permanent structures.</p>
+          <p><strong>Week 2–8:</strong> Transition to semi-permanent group shelters. Shared sleeping quarters are more efficient to heat and defend than individual dwellings. Build communal structures first, private quarters later as capacity allows.</p>
+          <p><strong>Month 2–3:</strong> Begin permanent construction if the group has committed to this location. Designate a construction lead. Draw a basic settlement plan — don't let buildings go up randomly or you'll regret the layout for years.</p>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Inventory skills.</strong> Identify what every person can do. Assign roles based on capability, not seniority.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <p>Your group's survival capacity is directly tied to its skill diversity. A group of 20 generalists is weaker than a group of 20 specialists who cross-train.</p>
+          <p><strong>Day 1–2:</strong> Conduct a structured skills interview with every adult and older child. Ask specifically about:</p>
+          <ul class="step-sub">
+            <li><strong>Medical:</strong> Doctors, nurses, paramedics, veterinarians, dentists, pharmacists, midwives — even partial training counts. These people are your most valuable members.</li>
+            <li><strong>Trades:</strong> Electricians, plumbers, carpenters, welders, mechanics, machinists, farmers, ranchers — anyone who builds or fixes things with their hands.</li>
+            <li><strong>Military/Security:</strong> Veterans, law enforcement, hunters, martial artists, firearms instructors — defense capability must be assessed honestly.</li>
+            <li><strong>Agriculture:</strong> Gardeners, farmers, beekeepers, herbalists, botanists, soil scientists — the difference between starvation and surplus.</li>
+            <li><strong>Knowledge:</strong> Teachers, engineers, scientists, programmers, historians, librarians — the people who preserve and transmit civilization itself.</li>
+            <li><strong>Support:</strong> Cooks, organizers, counselors, childcare experience, logistics planners — the invisible roles that prevent a community from falling apart.</li>
+          </ul>
+          <p><strong>Record everything.</strong> This inventory becomes the first entry in the Archive. Assign primary roles based on critical need, secondary roles for cross-training. No one gets to "just survive" — everyone contributes, and the contribution must match the need, not the person's preference.</p>
+          <p><strong>Identify gaps immediately.</strong> If nobody has medical training, that's your most dangerous vulnerability. If nobody can farm, you have 6 months to learn or starve. Name the gaps out loud to the group — transparency about weakness is strength.</p>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Establish a watch rotation.</strong> Security is non-negotiable from day one.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <p>You do not know who else is out there or what their intentions are. Assume the worst until proven otherwise. A community caught sleeping is a community that ceases to exist.</p>
+          <ul class="step-sub">
+            <li><strong>Minimum watch:</strong> Two people awake at all times, on overlapping 4-hour shifts. Never single-person watch — one person falls asleep, gets overwhelmed, or panics alone. Two is the minimum.</li>
+            <li><strong>Watch positions:</strong> Elevated if possible (rooftop, tree platform, hilltop), with sightlines in all approach directions. Identify dead zones in your line of sight and adjust positions or add a third watcher.</li>
+            <li><strong>Alert system:</strong> Establish immediately — a bell, a horn, a whistle, banging on a pot. Everyone must know what the alarm sounds like, and everyone must have a pre-assigned response: where to go, who protects the children, who arms up, who stays with the sick.</li>
+            <li><strong>Rotation fairness:</strong> Every able adult takes watch shifts, including leaders. No exemptions except medical. Publish the rotation publicly. Unfair watch duty is one of the fastest ways to breed resentment and fracture a group.</li>
+            <li><strong>Watch log:</strong> Watchers record everything unusual — sounds, lights, movement, animal behavior changes, weather shifts. These logs are reviewed at the morning meeting. Patterns emerge from data, and data saves lives.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Elect a Steward.</strong> Give someone coordinating authority with clear limits. Read the Preamble aloud. Agree on the Rights.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <p>Leaderless groups fragment. But groups with unchecked leaders become dictatorships. The Steward bridges this gap — they coordinate, they do not command.</p>
+          <ul class="step-sub">
+            <li><strong>Timing:</strong> Elect a Steward within the first 7 days. Earlier if the group is larger than 15. Delay invites power vacuums where the loudest or most aggressive person takes over by default.</li>
+            <li><strong>Selection process:</strong> Open nomination, anyone may self-nominate or nominate another. Each nominee states what they'd prioritize and how they'd lead. Consensus is ideal; if impossible, simple majority vote with a commitment to revisit in 30 days.</li>
+            <li><strong>Explicit limits from Day 1:</strong> Read the following aloud and have the group affirm: The Steward coordinates meetings, delegates tasks, and speaks for the group to outsiders. The Steward does not punish, does not confiscate, does not make rules alone. Any three adults can call a vote to replace the Steward at any time, for any reason.</li>
+            <li><strong>The Founding Moment:</strong> Within the first two weeks, gather the full group. Read the Preamble and Inalienable Rights aloud. Ask every person whether they agree to live by these principles. This is the founding of your community — not the day you arrived, but the day you chose to be a society rather than a crowd. Record the names of everyone present. This is Day One of the Archive.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Begin food production.</strong> Foraging and hunting are immediate; planting begins as soon as land and season permit.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <p>Stored food runs out. Hunted game runs scarce in a fixed area. Only agriculture provides long-term caloric security. Start the transition immediately.</p>
+          <ul class="step-sub">
+            <li><strong>Week 1:</strong> Establish foraging teams (groups of 2–3, never alone). Identify safe edible plants in the area — do not experiment with unknown plants unless using the universal edibility test. Prioritize calories: nuts, roots, tubers, and large game over leaves and berries.</li>
+            <li><strong>Week 1–2:</strong> Set snare lines on identified game trails. Establish a fishing station if water supports it. Assign a dedicated hunter/trapper if the group has someone with the skill.</li>
+            <li><strong>Week 2–4:</strong> Identify and prepare garden plots. Clear ground, assess soil quality (see Agriculture domain). If seeds are available, plant immediately according to season. If no seeds, begin identifying and collecting wild seed stock — many wild plants produce usable seeds.</li>
+            <li><strong>Month 1–3:</strong> Establish a food preservation operation running in parallel with fresh food collection. Every calorie that can be dried, smoked, salted, or fermented is a calorie banked against the next bad week. Target: 2-week emergency food reserve by Day 90.</li>
+            <li><strong>Caloric math:</strong> An active adult in survival conditions needs 2,500–3,500 calories per day. For 30 people, that's 75,000–105,000 calories daily. One deer provides roughly 50,000 calories. One acre of potatoes provides roughly 15 million calories per year. Agriculture is not optional — it is the only path to caloric sustainability.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Establish sanitation.</strong> Latrines, waste management, and hygiene protocols prevent disease from destroying the group faster than any external threat.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <p>More civilizations have been destroyed by sanitation failures than by warfare. Dysentery, cholera, typhoid, and parasitic infections spread through fecal-oral contamination. This is preventable with basic discipline.</p>
+          <ul class="step-sub">
+            <li><strong>Day 1:</strong> Designate a latrine area — minimum 200 feet from water, 100 feet from food preparation, downhill and downwind from living quarters. This is not optional and not delayed.</li>
+            <li><strong>Latrine construction:</strong> Dig a trench 18+ inches deep, 12 inches wide, with a mound of dirt and a shovel beside it. After each use, cover deposits with 2 inches of soil or wood ash. When the trench is within 6 inches of ground level, fill it, mark it, and dig a new one.</li>
+            <li><strong>Hand washing station:</strong> Set up at the latrine and at the cooking area. A jug of water with a spigot and a bar of soap (or wood ash, which works as a degreaser). Make hand washing a social norm, not a suggestion. Enforced through culture, not punishment.</li>
+            <li><strong>Waste management:</strong> Designate separate areas for food waste (compost pile — this becomes garden fertilizer), burnables (fire pit), and non-burnables (burial or designated dump site away from water). Never burn plastics near living areas.</li>
+            <li><strong>Medical waste:</strong> Bloody bandages, wound dressings, and any material that contacted bodily fluids — burn in a hot fire, do not compost. Designate specific handling protocols.</li>
+            <li><strong>Gray water:</strong> Wash water from dishes and bathing can be redirected to a gravel-filled seepage pit — do not allow pooling near living areas (mosquito breeding, bacterial growth).</li>
+          </ul>
+        </div></div>
+      </div>
+
+    </div><!-- /phase 1 checklist -->
+
+    <!-- PHASE 2 -->
+    <h3>Phase 2 — Stabilization (Months 3–12)</h3>
+    <div class="checklist">
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Formalize the constitution.</strong> Hold a founding assembly. Every adult signs or marks the document.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <p>The informal agreement from Phase 1 must become formal. A signed constitution transforms a survival group into a society with laws. Without this step, power defaults to whoever is strongest or loudest.</p>
+          <ul class="step-sub">
+            <li>Choose a date and announce it at least 7 days in advance. This is a ceremony — treat it like one. Build a fire, gather everyone, make it memorable.</li>
+            <li>Read the full constitution aloud — every article. Allow questions and debate on each section. This may take hours. That's the point.</li>
+            <li>Any proposed modifications must be discussed openly. If there's genuine disagreement on a provision, use the amendment process: 30-day deliberation period, then three-quarters vote.</li>
+            <li>Every adult who agrees signs or marks the physical document. Those who disagree are not forced — but they must acknowledge the rights framework if they wish to remain. The Right to Exit is absolute.</li>
+            <li>Create at least two physical copies. Store them in separate locations. This document is now the supreme law of the community.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Establish a food surplus.</strong> A community without reserves is always one bad season from collapse.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <ul class="step-sub">
+            <li>Target: 90-day food reserve for the entire community by the end of Year 1. This means every calorie above daily needs gets preserved and stored.</li>
+            <li>Build dedicated food storage: root cellar (underground, cool, humid), smoke house (for meat preservation), grain storage (dry, sealed against rodents and insects, elevated off ground).</li>
+            <li>Appoint a Stores Manager — one person who tracks inventory, rotation (first in, first out), and projects future supply against population needs. This is an accounting role, not a power role.</li>
+            <li>Surplus is community insurance, but it is funded by individual production. Track contributions transparently. Do not allow "tragedy of the commons" where a few people produce while others consume.</li>
+            <li>Never draw the reserve below 30 days without a full community vote — this is an emergency provision, not a convenience.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Begin structured education.</strong> Children and unskilled adults enter apprenticeships immediately.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <ul class="step-sub">
+            <li>Assign every child over 10 to at least one skilled adult for hands-on training in a critical domain. Rotate apprenticeships quarterly so children develop breadth before depth.</li>
+            <li>Adults with no critical skills are not passengers — they are apprentices too. Assign them to cross-train in the community's weakest area. If no one can do basic metalwork, someone starts learning today.</li>
+            <li>Knowledge Keeper begins daily or weekly teaching sessions open to all: literacy, arithmetic, constitutional principles, and the catastrophe record. These sessions are the seed of a school.</li>
+            <li>Teaching is a shared responsibility. Anyone with a skill teaches it. Hoarding knowledge is treated as a social failure, not a personal right — you may keep your property, but knowledge belongs to the species.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Build or designate a meeting place.</strong> A physical center for governance, trade, and community gatherings.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <ul class="step-sub">
+            <li>This space serves triple duty: council meetings, trade negotiations, and social gatherings. It is the physical heart of the community.</li>
+            <li>It must be large enough to seat all adults. It must be covered (rain doesn't pause democracy). It must be central — not in the leader's home.</li>
+            <li>Post the constitution in the meeting place. Post the watch schedule, the resource ledger, and the council minutes. This is the community's transparency hub.</li>
+            <li>Designate a permanent Archive space within or adjacent to the meeting place — fireproof if possible, locked but publicly accessible by any adult during daylight hours.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Establish trade routes.</strong> Send scouts to find other communities. Trade is survival. Isolation is slow death.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <ul class="step-sub">
+            <li>Send paired scout teams in expanding circles — 1 day's travel, then 2 days, then 3. Mark trails, note water sources, map terrain, record any signs of habitation.</li>
+            <li>First contact protocol: approach openly, show empty hands, bring a small trade gift (something useful, not weapons). State your community's name and location (general area, not exact). Propose trade, not alliance — trust is earned over transactions, not declarations.</li>
+            <li>Establish a designated Trade Post representative — this person is authorized to negotiate on the community's behalf within limits set by the Council. No single person commits the community to binding agreements without Council approval.</li>
+            <li>Prioritize trading for what you lack: if you have surplus food but no medical supplies, that trade could save your community. If a neighbor has metalworking and you don't, a trade apprenticeship is worth more than any goods.</li>
+            <li>Document every trade relationship: who they are, where they are, what they produce, what they need, what agreements are in place. This ledger is strategic intelligence.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Create the Archive.</strong> Start recording everything — decisions, maps, agricultural experiments, medical treatments, weather patterns.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <ul class="step-sub">
+            <li>The Archive is not a library — it is the community's brain. Everything learned, decided, tried, and failed goes here. Without it, each generation starts from zero.</li>
+            <li>Minimum records from Day 1: constitutional text, founding signatories, skills inventory, map of territory, water sources, known plant and animal species in the area.</li>
+            <li>Ongoing records: council meeting minutes, weather observations (daily temperature and precipitation estimates), agricultural planting dates and yields, medical treatments and outcomes, trade agreements, population changes (births, deaths, arrivals, departures).</li>
+            <li>Redundancy is survival: maintain at least two copies of critical records in separate physical locations. If one burns, the other survives. At Township level, target three copies.</li>
+            <li>Writing materials strategy: salvage paper and pens first. When those run out: bark, leather, clay tablets, or slate with chalk. The medium doesn't matter — the record does.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Hold the first seasonal gathering.</strong> Celebrate survival. Build culture. Name the community.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <ul class="step-sub">
+            <li>Choose the first harvest, the solstice, or the 6-month anniversary of founding — whichever comes first. This becomes the community's annual celebration.</li>
+            <li>Name the community. Let the whole group propose and vote. The name matters — it becomes the identity children will grow up knowing and defending.</li>
+            <li>Tell the founding story: who found the water, who built the first shelter, who held the first watch. These become your community's mythology. Assign the Knowledge Keeper to record and retell them.</li>
+            <li>Share a meal together from communal food. Play music if anyone can. Let children perform. Let people rest, laugh, and remember that survival is only the floor — what you build above it is the point.</li>
+            <li>This is not frivolous. This is how you turn strangers into a tribe. Communities that never celebrate don't last, because people need a reason to keep working that goes beyond not dying.</li>
+          </ul>
+        </div></div>
+      </div>
+
+    </div><!-- /phase 2 checklist -->
+
+    <!-- PHASE 3 -->
+    <h3>Phase 3 — Growth (Years 1–5)</h3>
+    <div class="checklist">
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Welcome newcomers with a clear process</strong> — rights are explained, the constitution is shared, contributions are expected.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <ul class="step-sub">
+            <li>Newcomer intake: interview at the Trade Post (outside main perimeter), skills assessment, explanation of the constitution and community expectations, 30-day provisional period during which they contribute but don't yet vote.</li>
+            <li>After 30 days, the newcomer may sign the constitution and gain full membership — including all rights, voting privileges, and property protections. This is a community decision only if the individual poses a specific, documented threat; otherwise, signing the constitution is sufficient.</li>
+            <li>Never turn away children or vulnerable people. The Right to Exit implies a Right to Arrive — communities that hoard safety while others die are not living up to this framework.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Scale governance</strong> according to this framework as population grows.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <ul class="step-sub">
+            <li>At 50 people: transition from Band to Village governance. Elect Councilors, establish the Commons, hold the first Moot. This transition must be deliberate, not accidental.</li>
+            <li>Post the governance tier thresholds publicly. When the population crosses a threshold, the Steward or Reeve is required to initiate the transition process within 60 days.</li>
+            <li>Governance scaling is not optional — a Band-level structure governing 200 people will collapse into either chaos or authoritarianism. The structure must match the scale.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Develop specialized trades</strong> and begin guild formation.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <ul class="step-sub">
+            <li>As the community stabilizes, individuals should shift from generalist survival roles to specialist production roles. A dedicated blacksmith outproduces 10 people doing metalwork part-time.</li>
+            <li>Guilds form voluntarily — groups of practitioners who set quality standards, train apprentices, and share techniques. Guilds advise but do not govern. Guild membership is voluntary. No guild may restrict entry to a trade.</li>
+            <li>Priority guilds: Medicine, Construction, Agriculture, Metalwork, Teaching. These cover the five pillars of a functional settlement.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Invest in infrastructure:</strong> permanent structures, irrigation, roads, walls if needed.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <ul class="step-sub">
+            <li>Priority infrastructure order: (1) permanent water system, (2) food storage facilities, (3) medical clinic, (4) meeting hall/Archive, (5) defensive perimeter, (6) roads and bridges to allied communities.</li>
+            <li>Infrastructure is funded through Commons contributions and built by organized labor crews. No forced labor — but if you benefit from the road, you contribute to building the road.</li>
+            <li>Plan for 10x your current population. Infrastructure built for 100 people costs almost the same as for 50 but lasts through the growth phase without rebuilding. Overbuild now, save labor later.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Establish a health system</strong> beyond first aid — train dedicated medics, establish a clinic.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <ul class="step-sub">
+            <li>Designate a permanent medical space — clean, dry, warm, with a dedicated water supply and a quarantine area that can be sealed from the main clinic.</li>
+            <li>Send your two best medical practitioners on a "knowledge exchange" to allied communities. Medical techniques discovered elsewhere could save lives in your settlement.</li>
+            <li>Establish a medicinal garden: cultivate the herbs and plants listed in the Medicine domain. This garden is a Commons resource, maintained by the medical team, accessible to all.</li>
+            <li>Begin training the next generation of medics immediately. At least one apprentice per medical practitioner. Medical knowledge concentrated in too few people is a single-point-of-failure that can destroy a community.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Begin inter-community diplomacy.</strong> Establish mutual defense and trade agreements.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <ul class="step-sub">
+            <li>Move from ad-hoc trade to formal agreements: regular trade schedules, agreed exchange rates, mutual non-aggression commitments documented in writing.</li>
+            <li>Propose mutual defense pacts: if one community is attacked, the other commits scouts or militia support. Define the scope — you are not merging governments, you are cooperating for survival.</li>
+            <li>Share this constitution with neighboring communities. Not as an imposition, but as an offer: "This is how we've organized. Take what's useful. Let's align on rights so trade and travel between us have a common foundation."</li>
+            <li>Establish a regular inter-community meeting — quarterly, rotating locations. This is the seed of the District model. Let it grow organically, never by compulsion.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Conduct the first constitutional review.</strong> What works? What doesn't? Amend as needed.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <ul class="step-sub">
+            <li>At the end of Year 1, hold a full constitutional review assembly. Every adult attends. Every article is discussed.</li>
+            <li>What roles worked? Which were unnecessary? Were any rights violated, and how was it handled? Did the emergency provisions get tested? Did the justice system function fairly?</li>
+            <li>Propose amendments through the proper process. This is not a revolution — it is maintenance. A constitution that never gets updated becomes irrelevant; one that's updated thoughtfully becomes stronger.</li>
+            <li>Record the review findings in the Archive. Future generations will learn from what you got wrong as much as what you got right.</li>
+          </ul>
+        </div></div>
+      </div>
+
+    </div><!-- /phase 3 checklist -->
+
+    <!-- PHASE 4 -->
+    <h3>Phase 4 — Civilization (Years 5+)</h3>
+    <div class="checklist">
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Federate with other communities</strong> when it serves mutual interest, using the District model.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <ul class="step-sub">
+            <li>Federation is voluntary, not inevitable. Only federate when the benefits (shared defense, trade infrastructure, dispute resolution) clearly outweigh the costs (reduced autonomy, contribution requirements).</li>
+            <li>Use the District governance tier exactly as described in Article 02. Each township retains internal sovereignty. The District handles only inter-township matters. If the District tries to govern individuals, any township can nullify or secede.</li>
+            <li>Start with a minimal charter: mutual defense, trade standards, and a shared court for cross-border disputes. Add functions only when the need is proven and the townships agree.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Establish advanced education:</strong> the Academy for science, engineering, medicine, and governance.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <ul class="step-sub">
+            <li>The Academy is a shared District institution — funded by township contributions, governed by a board of teachers and community representatives, open to any qualified student from any participating township.</li>
+            <li>Curriculum builds on the Required Knowledge Domains but adds advanced specialization: surgery, civil engineering, metallurgical chemistry, advanced agriculture, governance theory, and the technology recovery roadmap.</li>
+            <li>The Academy must never become a credential-granting monopoly. Graduates are recognized for their knowledge, not awarded exclusive rights to practice. The Economic Liberty Clause applies fully.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Develop a currency system</strong> if barter becomes insufficient.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <ul class="step-sub">
+            <li>Currency is a tool, not a goal. Adopt it only when barter creates friction that slows productive trade — when a blacksmith needs grain but the farmer doesn't need nails.</li>
+            <li>Currency must be commodity-backed: grain certificates, metal coins with verified weight, energy credits backed by measurable output. The backing must be auditable by any citizen.</li>
+            <li>No single entity controls the currency supply. Competing currencies are permitted. Counterfeiting penalties are severe (fraud, not just theft — it undermines the trade system that feeds everyone).</li>
+            <li>Teach the history of fiat currency collapse so future generations understand why "just print more" is a path to economic destruction.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Build redundant archives</strong> — the knowledge must survive even if a community doesn't.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <ul class="step-sub">
+            <li>At District level, establish a Central Archive with copies distributed to every member township. The Central Archive contains the most complete collection; township copies contain the most critical subset.</li>
+            <li>Archive preservation hierarchy: (1) the constitution and rights framework, (2) the catastrophe record and cycle data, (3) medical knowledge, (4) agricultural knowledge, (5) engineering knowledge, (6) governance records, (7) historical and scientific knowledge, (8) cultural records.</li>
+            <li>Explore durable media: stone carving for permanent records (slow but lasts millennia), clay tablets (fire-hardened, survived 5,000 years in Mesopotamia), metal engraving for the most critical documents.</li>
+            <li>The Archive is civilization's memory. A community can lose its buildings, its crops, even most of its people — but if the knowledge survives, it can rebuild. If the knowledge is lost, it starts from the Stone Age.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Plan for the next cycle.</strong> If the catastrophe is cyclical, everything must be designed to persist through or be rapidly rebuilt after the next event.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <ul class="step-sub">
+            <li>Study the catastrophe record obsessively. Understand the cycle length, the warning signs, the geographic patterns of destruction and safety zones.</li>
+            <li>Design critical infrastructure for resilience: underground archive vaults, elevated food stores, distributed water systems with no single point of failure, seed banks in hardened containers at multiple locations.</li>
+            <li>Create a "Restart Kit" — a physically hardened, geographically distributed collection containing: this constitution, the required knowledge domains in written form, seed stock, basic tools, and medical supplies. Enough to bootstrap a new community from zero. Store copies in locations most likely to survive the next event.</li>
+            <li>The ultimate goal of this civilization is not to build the tallest tower — it is to build the one that survives. Plan accordingly.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="check-mark"></span>
+          <span class="step-summary"><strong>Never stop teaching the children <em>why</em></strong> — why freedom matters, why power must be checked, why vigilance is the price of civilization.</span>
+          <span class="step-expand-icon">▶</span>
+        </div>
+        <div class="step-detail"><div class="step-detail-inner">
+          <ul class="step-sub">
+            <li>Every generation that doesn't learn these lessons firsthand is at risk of surrendering them for comfort, security, or charisma. The children who didn't live through the catastrophe must still understand what it cost.</li>
+            <li>Teach the patterns of tyranny as seriously as you teach farming. Both are survival knowledge. One feeds the body; the other protects the soul.</li>
+            <li>Teach the value of dissent. A society where everyone agrees is either a paradise or a prison — and it's almost never a paradise. The person who says "this is wrong" is more valuable than the one who says "this is fine."</li>
+            <li>The final test of this framework is not whether it works for the founders — it's whether the grandchildren of the founders still choose to live by it. If they do, you built something that lasts. If they don't, you built something that should have been better. Either way, the right to choose remains theirs.</li>
+          </ul>
+        </div></div>
+      </div>
+
+    </div><!-- /phase 4 checklist -->
+  </section>
+
+  <!-- ════════════ CLOSING ════════════ -->
+  <section class="article-section" id="closing">
+    <div class="section-header">
+      <span class="section-number">Article 11</span>
+      <h2 class="section-title">Closing Declaration</h2>
+    </div>
+    <div class="oath-block">
+      <p>We do not know what form the next catastrophe will take, nor when it will come. But we know this: those who survive will face a choice — to claw at each other in the darkness, or to build something luminous from the wreckage. This document is our answer. We choose to build. We choose liberty. We choose each other — not because we must, but because free people cooperating freely have always been humanity's greatest force. Let this framework endure, evolve, and serve every generation that carries it forward.</p>
+    </div>
+    <p style="text-align: center; margin-top: 2rem; font-style: italic; color: var(--text-muted);">Signed by the Founders, in the presence of the assembled community, on this day forward — for all who come after.</p>
+  </section>
+
+</main>
+
+<!-- ── Colophon ── -->
+<footer class="colophon">
+  <div class="sigil-sm">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="46" stroke="var(--gold)" stroke-width="1.5"/>
+      <path d="M50 8 L56 38 L86 38 L62 56 L68 86 L50 68 L32 86 L38 56 L14 38 L44 38 Z" stroke="var(--gold)" stroke-width="1.5" fill="none"/>
+    </svg>
+  </div>
+  <p>The Resilience Constitution · v2.0</p>
+  <p style="margin-top: 0.5rem;">A living document. Fork it. Adapt it. Make it yours.</p>
+  <p style="margin-top: 0.5rem;">Licensed under CC BY 4.0 — share freely, attribute openly.</p>
+</footer>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('rc-theme', next);
+  }
+  const saved = localStorage.getItem('rc-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+
+  function toggleTier(el) { el.closest('.tier-card').classList.toggle('open'); }
+  function toggleKnowledge(el) { el.closest('.knowledge-card').classList.toggle('open'); }
+  function toggleStep(el) { el.closest('.step-item').classList.toggle('open'); }
+</script>
+
+</body>
+</html>
